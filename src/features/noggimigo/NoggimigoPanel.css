@@ -1,25 +1,40 @@
-/* Noggimigo: quiet, friendly and unmistakably part of Noggin. */
-.noggimigo-panel{--mb:#2D8CFF;--my:#F5E6A8;--mi:#182943;--md:#B9C5F2;--mc:#DCEAF7;--mp:#F6F5F0;display:flex;flex-direction:column;gap:15px;padding:18px!important;border:1px solid rgba(24,41,67,.14)!important;border-radius:20px!important;background:var(--mp)!important;color:var(--mi)!important;box-shadow:none!important}
-.noggimigo-panel-heading{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid rgba(24,41,67,.12)}
-.noggimigo-panel-mascot{width:46px;height:46px;flex:none;overflow:visible;transform:none}
-.noggimigo-panel-mascot .mascot-body{fill:var(--mb);stroke:var(--mi);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.noggimigo-panel-mascot .mascot-crest{fill:var(--my);stroke:var(--mi);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Noggimigo — a calm, character-led tutoring companion in the Noggin palette. */
+.noggimigo-panel{--mb:#2D8CFF;--my:#F5E6A8;--mi:#182943;--md:#B9C5F2;--mc:#DCEAF7;--mp:#F6F5F0;position:relative;display:flex;flex-direction:column;gap:17px;padding:22px!important;border:1px solid rgba(24,41,67,.13)!important;border-radius:24px!important;background:var(--mp)!important;color:var(--mi)!important;box-shadow:0 14px 36px rgba(24,41,67,.07)!important;overflow:hidden}
+.noggimigo-panel:before{content:"";position:absolute;right:-54px;top:-74px;width:180px;height:180px;border:1px solid rgba(45,140,255,.16);border-radius:50%;box-shadow:0 0 0 22px rgba(220,234,247,.35),0 0 0 44px rgba(185,197,242,.14);pointer-events:none}
+.noggimigo-panel-heading{position:relative;display:flex;align-items:center;gap:13px;padding:0 0 16px;border-bottom:1px solid rgba(24,41,67,.12)}
+.noggimigo-panel-mascot{width:58px;height:62px;flex:none;overflow:visible;position:relative;z-index:1}
+.noggimigo-panel-mascot .mascot-shadow{fill:none;stroke:rgba(24,41,67,.16);stroke-width:5;stroke-linecap:round}
+.noggimigo-panel-mascot .mascot-body{fill:var(--mb);stroke:var(--mi);stroke-width:2.5;stroke-linejoin:round}
+.noggimigo-panel-mascot .mascot-crest{fill:var(--my);stroke:var(--mi);stroke-width:2.2;stroke-linejoin:round}
 .noggimigo-panel-mascot .mascot-eye{fill:var(--mi)}
-.noggimigo-panel-heading>div{display:flex;flex:1;flex-direction:column;gap:3px}.noggimigo-panel-heading strong{font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--mi)}
-.noggimigo-panel-heading small{font-size:10px;color:rgba(24,41,67,.64)}
-.noggimigo-status{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:999px;background:var(--mc)!important;color:var(--mi)!important;font-size:9px;font-weight:750}
+.noggimigo-panel-mascot .mascot-cheek{fill:none;stroke:var(--mi);stroke-width:2;stroke-linecap:round;opacity:.42}
+.noggimigo-heading-copy{display:flex;flex:1;flex-direction:column;gap:4px;position:relative;z-index:1}
+.noggimigo-panel-heading strong{font:850 18px/1.1 Manrope,sans-serif;letter-spacing:-.55px;color:var(--mi)}
+.noggimigo-panel-heading small{font-size:10px;color:rgba(24,41,67,.65)}
+.noggimigo-status{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border-radius:999px;background:var(--mc)!important;color:var(--mi)!important;font:750 9px "DM Mono",monospace;letter-spacing:.2px;white-space:nowrap}
 .noggimigo-status.offline{background:var(--my)!important;color:var(--mi)!important}
-.noggimigo-progress{display:flex;justify-content:space-between;gap:10px;color:rgba(24,41,67,.65);font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-.noggimigo-question{margin:0;color:var(--mi);font-size:14px;font-weight:700;line-height:1.6}
-.noggimigo-answer-row{display:flex;gap:8px}.noggimigo-answer-row input{min-width:0;flex:1;padding:11px 12px;border:1px solid rgba(24,41,67,.18);border-radius:12px;background:var(--mp);color:var(--mi);font:inherit;font-size:12px;outline:none}
-.noggimigo-answer-row input::placeholder{color:rgba(24,41,67,.48)}.noggimigo-answer-row input:focus{border-color:var(--mb);box-shadow:0 0 0 3px rgba(45,140,255,.14)}
-.noggimigo-answer-row button{width:42px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:var(--mb)!important;color:var(--mp)!important;cursor:pointer}
-.noggimigo-answer-row button:hover{background:var(--mi)!important}.noggimigo-answer-row button:disabled{opacity:.4;cursor:not-allowed}
-.noggimigo-hint-button{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(24,41,67,.12);border-radius:999px;background:var(--mc)!important;color:var(--mi)!important;font:inherit;font-size:11px;font-weight:750;cursor:pointer}
-.noggimigo-hint-button:hover{border-color:var(--mb)}.noggimigo-hint-button:disabled{opacity:.5;cursor:wait}
-.noggimigo-hint,.noggimigo-feedback{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid rgba(24,41,67,.1);border-radius:13px;background:var(--mc)!important;color:var(--mi)!important;font-size:12px;line-height:1.6}
-.noggimigo-hint svg{flex:none;color:var(--mb);margin-top:1px}.noggimigo-feedback{display:block;background:var(--my)!important;color:var(--mi)!important}
-.noggimigo-feedback p{margin:5px 0 0}.noggimigo-feedback small{display:block;margin-top:7px;font-size:10px;opacity:.7}
-.noggimigo-error{margin:0;padding:11px 12px;border-radius:12px;background:var(--my)!important;color:var(--mi)!important;font-size:11px;line-height:1.55}
-.noggimigo-loading{display:flex;align-items:center;gap:8px;color:rgba(24,41,67,.7);font-size:12px}.noggimigo-footnote{color:rgba(24,41,67,.62);font-size:10px;line-height:1.5}
+.noggimigo-progress{display:flex;align-items:center;justify-content:space-between;gap:10px;color:rgba(24,41,67,.68);font:750 9px "DM Mono",monospace;letter-spacing:.65px;text-transform:uppercase}
+.noggimigo-progress>span:first-child{display:flex;align-items:center;gap:7px}.noggimigo-progress>span:first-child i{width:6px;height:6px;border-radius:50%;background:var(--mb)}
+.noggimigo-prompt{padding:16px 17px 17px;border-radius:17px;background:var(--mc);border:1px solid rgba(24,41,67,.07)}
+.noggimigo-prompt-label{display:block;margin-bottom:9px;color:rgba(24,41,67,.65);font:750 8px "DM Mono",monospace;letter-spacing:1.15px}
+.noggimigo-question{margin:0;color:var(--mi);font:750 15px/1.6 Manrope,sans-serif}
+.noggimigo-answer-row{display:flex;gap:9px;align-items:stretch}
+.noggimigo-answer-row input{min-width:0;flex:1;padding:13px 14px;border:1px solid rgba(24,41,67,.17);border-radius:13px;background:var(--mp);color:var(--mi);font:500 12px "DM Sans",sans-serif;outline:none;transition:border-color .18s,box-shadow .18s}
+.noggimigo-answer-row input::placeholder{color:rgba(24,41,67,.48)}
+.noggimigo-answer-row input:focus{border-color:var(--mb);box-shadow:0 0 0 4px rgba(45,140,255,.13)}
+.noggimigo-answer-row button{width:47px;flex:none;display:grid;place-items:center;border:0;border-radius:13px;background:var(--mb)!important;color:var(--mp)!important;cursor:pointer;transition:background .18s,transform .18s}
+.noggimigo-answer-row button:hover{background:var(--mi)!important;transform:translateX(2px)}
+.noggimigo-answer-row button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.noggimigo-hint-button{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(24,41,67,.13);border-radius:999px;background:var(--mp)!important;color:var(--mi)!important;font:750 10px "DM Sans",sans-serif;cursor:pointer;transition:border-color .18s,background .18s}
+.noggimigo-hint-button svg{color:var(--mb)}.noggimigo-hint-button:hover{border-color:var(--mb);background:var(--mc)!important}.noggimigo-hint-button:disabled{opacity:.5;cursor:wait}
+.noggimigo-hint,.noggimigo-feedback{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border:1px solid rgba(24,41,67,.1);border-radius:14px;background:var(--mc)!important;color:var(--mi)!important;font-size:11px;line-height:1.65}
+.noggimigo-hint svg{flex:none;color:var(--mb);margin-top:1px}
+.noggimigo-feedback{display:block;background:var(--my)!important;color:var(--mi)!important}.noggimigo-feedback strong{font:800 12px Manrope}.noggimigo-feedback p{margin:5px 0 0;font-size:11px;line-height:1.6}.noggimigo-feedback small{display:block;margin-top:7px;font-size:9px;opacity:.72}
+.noggimigo-error{margin:0;padding:12px 14px;border-radius:13px;background:var(--my)!important;color:var(--mi)!important;font-size:10px;line-height:1.6}
+.noggimigo-loading{display:flex;align-items:center;gap:9px;padding:13px 0;color:rgba(24,41,67,.7);font-size:11px}
+.noggimigo-footnote{display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid rgba(24,41,67,.1)}
+.noggimigo-footnote-mark{width:22px;height:22px;display:grid;place-items:center;border-radius:8px;background:var(--my);color:var(--mi);font-size:12px;flex:none}
+.noggimigo-footnote small{color:rgba(24,41,67,.62);font-size:9px;line-height:1.5}
+.noggimigo-unavailable{margin:0;padding:13px 14px;border-radius:14px;background:var(--mc);color:var(--mi);font-size:11px;line-height:1.65}
 .spin{animation:noggimigo-spin 1s linear infinite}@keyframes noggimigo-spin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.noggimigo-panel{padding:18px!important;border-radius:20px!important}.noggimigo-panel-heading{gap:10px}.noggimigo-panel-mascot{width:49px;height:54px}.noggimigo-panel-heading strong{font-size:16px}.noggimigo-status{font-size:8px;padding:6px 7px}.noggimigo-prompt{padding:14px}.noggimigo-question{font-size:14px}}
