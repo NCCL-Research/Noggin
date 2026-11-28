@@ -241,23 +241,67 @@ function Dashboard({ completed, accuracy, attemptCount, attempts, hasStarted, re
   completed: string[]; accuracy: number; attemptCount: number; attempts: Attempt[]; hasStarted: boolean; resumeLesson: Lesson; onResume: () => void; onOpenLesson: (lesson: Lesson) => void; onCourse: (course: Course) => void; onExplore: () => void;
 }) {
   const recentAttempts = [...attempts].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 3);
-  return <div className="dashboard-page noggin-dashboard">
-    <section className="dashboard-intro"><div><span>YOUR LEARNING SPACE</span><h1>{hasStarted ? "Welcome back." : "Welcome to Noggin."}</h1><p>{hasStarted ? "Your next step is ready whenever you are." : "Explore a subject, start with one lesson, and find your own rhythm."}</p></div></section>
-    <section className="noggimigo-welcome">
-      <svg className="noggimigo-avatar" viewBox="0 0 84 84" role="img" aria-label="Noggimigo, a curious blue creature with expressive eyes"><path className="noggimigo-ink" d="M15 57 C10 48 13 31 23 23 C30 17 37 16 43 18 C46 9 54 5 61 9 C65 12 63 19 60 23 C71 29 75 41 72 54 C70 68 59 76 43 76 C28 76 19 69 15 57Z"/><path className="noggimigo-crest" d="M43 19 C45 10 53 5 60 9 C65 13 61 20 57 25 C52 22 47 21 43 19Z"/><path className="noggimigo-eye" d="M29 43 C30 39 34 38 36 42 C37 46 35 50 32 50 C29 49 28 46 29 43Z"/><path className="noggimigo-eye" d="M49 42 C50 38 54 38 56 41 C58 45 56 49 53 49 C50 49 48 46 49 42Z"/><path className="noggimigo-cheek" d="M19 53 Q16 56 18 60"/><path className="noggimigo-cheek" d="M67 52 Q70 55 68 59"/></svg>
-      <div className="noggimigo-bubble"><div><strong>Noggimigo</strong><span className="companion-label">YOUR STUDY COMPANION</span><button aria-label="Dismiss welcome" onClick={(event)=>event.currentTarget.closest(".noggimigo-bubble")?.classList.add("dismissed")}><X size={14}/></button></div><p>Hi! Ready to explore something new? I can offer hints and another way to think about a lesson.</p></div>
+  const totalLessons = lessons.length;
+  const completionPercent = totalLessons ? Math.round((completed.length / totalLessons) * 100) : 0;
+
+  return <div className="dashboard-page noggin-dashboard dashboard-v2">
+    <section className="dashboard-v2-hero">
+      <div className="dashboard-v2-copy">
+        <span className="dashboard-v2-eyebrow">YOUR LEARNING SPACE</span>
+        <h1>{hasStarted ? <>Welcome back.<br/><em>What's next?</em></> : <>Curiosity looks<br/><em>good on you.</em></>}</h1>
+        <p>{hasStarted ? "Your learning space is ready. Pick up a thread or follow a new question." : "A place to explore ideas, practise at your own pace, and find your own way forward."}</p>
+        <div className="dashboard-v2-actions">
+          <button className="dashboard-v2-primary" onClick={onResume}>{hasStarted ? "Continue learning" : "Start exploring"} <ArrowRight size={16}/></button>
+          <button className="dashboard-v2-secondary" onClick={onExplore}>Browse all lessons</button>
+        </div>
+      </div>
+      <aside className="dashboard-v2-companion">
+        <div className="dashboard-v2-mascot-wrap">
+          <svg className="dashboard-v2-mascot" viewBox="0 0 84 84" role="img" aria-label="Noggimigo, a curious blue creature"><path className="noggimigo-ink" d="M15 57 C10 48 13 31 23 23 C30 17 37 16 43 18 C46 9 54 5 61 9 C65 12 63 19 60 23 C71 29 75 41 72 54 C70 68 59 76 43 76 C28 76 19 69 15 57Z"/><path className="noggimigo-crest" d="M43 19 C45 10 53 5 60 9 C65 13 61 20 57 25 C52 22 47 21 43 19Z"/><path className="noggimigo-eye" d="M29 43 C30 39 34 38 36 42 C37 46 35 50 32 50 C29 49 28 46 29 43Z"/><path className="noggimigo-eye" d="M49 42 C50 38 54 38 56 41 C58 45 56 49 53 49 C50 49 48 46 49 42Z"/></svg>
+        </div>
+        <div className="dashboard-v2-companion-copy">
+          <span>MEET YOUR STUDY COMPANION</span>
+          <strong>Noggimigo</strong>
+          <p>Hints, guided practice, and another way into an idea — when the lesson supports it.</p>
+        </div>
+        <span className="dashboard-v2-sparkle" aria-hidden="true">✳</span>
+      </aside>
     </section>
-    <section className="noggin-stat-grid" aria-label="Learning summary">
-      <article className="noggin-stat gems"><span className="stat-icon"><CheckCircle2 size={19}/></span><strong>{completed.length}</strong><small>Lessons completed</small></article>
-      <article className="noggin-stat lessons"><span className="stat-icon"><Activity size={19}/></span><strong>{attemptCount ? `${accuracy}%` : "—"}</strong><small>Answer accuracy</small></article>
-      <article className="noggin-stat streak"><span className="stat-icon"><BookOpen size={19}/></span><strong>{attemptCount}</strong><small>Practice answers</small></article>
+
+    <section className="dashboard-v2-overview" aria-label="Learning overview">
+      <article className="dashboard-v2-progress-card">
+        <div className="dashboard-v2-card-heading"><span>YOUR PROGRESS</span><span>{completionPercent}%</span></div>
+        <div className="dashboard-v2-progress-track"><i style={{width: completionPercent + "%"}}/></div>
+        <strong>{completed.length} of {totalLessons} lessons completed</strong>
+        <small>Every completed lesson adds to your learning trail.</small>
+      </article>
+      <article className="dashboard-v2-stat">
+        <span className="dashboard-v2-stat-icon"><Activity size={18}/></span>
+        <strong>{attemptCount ? accuracy + "%" : "—"}</strong>
+        <small>Answer accuracy</small>
+      </article>
+      <article className="dashboard-v2-stat">
+        <span className="dashboard-v2-stat-icon"><BookOpen size={18}/></span>
+        <strong>{attemptCount}</strong>
+        <small>Practice answers</small>
+      </article>
     </section>
-    <section className="today-focus">
-      <div className="focus-heading"><span className="focus-icon"><Sparkles size={19}/></span><div><h2>{hasStarted ? "Pick up where you left off" : "Start with one small step"}</h2><p>{hasStarted ? "Your last lesson is ready when you are." : "Choose a first lesson. You can move at your own pace."}</p></div></div>
-      <button className="focus-lesson" onClick={onResume}><span><small>{hasStarted ? "PICK UP WHERE YOU LEFT OFF" : "A GOOD PLACE TO START"}</small><strong>{resumeLesson.title}</strong><em>{resumeLesson.subject} · {resumeLesson.level}</em></span><span className="focus-action"><Play size={17} fill="currentColor"/></span></button>
+
+    <section className="dashboard-v2-continue">
+      <div className="dashboard-v2-section-heading">
+        <div><span>YOUR NEXT STEP</span><h2>{hasStarted ? "Pick up where you left off" : "Start with one small step"}</h2></div>
+        <span className="dashboard-v2-note">No rush. Your pace is yours.</span>
+      </div>
+      <button className="dashboard-v2-resume" onClick={onResume}>
+        <span className="dashboard-v2-resume-mark"><BookOpen size={22}/></span>
+        <span className="dashboard-v2-resume-copy"><small>{hasStarted ? "CONTINUE YOUR LEARNING" : "A GOOD PLACE TO BEGIN"}</small><strong>{resumeLesson.title}</strong><em>{resumeLesson.subject} · {resumeLesson.level}</em></span>
+        <span className="dashboard-v2-resume-action"><ArrowRight size={18}/></span>
+      </button>
     </section>
-    {recentAttempts.length > 0 && <section className="recent-practice"><div className="noggin-section-heading"><div><span>YOUR LEARNING ACTIVITY</span><h2>Recent practice</h2></div><span className="recent-practice-count">{attemptCount} {attemptCount === 1 ? "answer" : "answers"} so far</span></div><div className="recent-practice-list">{recentAttempts.map((attempt, index) => { const lesson = lessons.find((item) => item.id === attempt.lessonId); if (!lesson) return null; const date = new Date(attempt.at); const dateLabel = Number.isNaN(date.getTime()) ? "Saved attempt" : date.toLocaleDateString(undefined, { month: "short", day: "numeric" }); return <button className="recent-practice-item" key={`${attempt.lessonId}-${attempt.at}-${index}`} onClick={() => onOpenLesson(lesson)}><span className="recent-practice-icon"><BookOpen size={17}/></span><span className="recent-practice-copy"><strong>{lesson.title}</strong><small>{lesson.subject} · {dateLabel}</small></span><span className={attempt.correct ? "recent-practice-result is-correct" : "recent-practice-result"}>{attempt.correct ? "Correct" : "Attempted"}</span><ArrowRight className="recent-practice-arrow" size={16}/></button>; })}</div></section>}
-    <section className="noggin-course-section"><div className="noggin-section-heading"><div><span>KEEP EXPLORING</span><h2>Choose what to learn next</h2></div><button onClick={onExplore}>See all subjects <ArrowRight size={16}/></button></div><div className="course-grid">{courses.map((course,index)=><CourseCard key={course.id} course={course} completed={completed} onClick={()=>onCourse(course)} index={index}/>)}</div></section>
+
+    {recentAttempts.length > 0 && <section className="recent-practice dashboard-v2-recent"><div className="dashboard-v2-section-heading"><div><span>YOUR LEARNING ACTIVITY</span><h2>Recent practice</h2></div><span className="dashboard-v2-note">{attemptCount} {attemptCount === 1 ? "answer" : "answers"} so far</span></div><div className="recent-practice-list">{recentAttempts.map((attempt, index) => { const lesson = lessons.find((item) => item.id === attempt.lessonId); if (!lesson) return null; const date = new Date(attempt.at); const dateLabel = Number.isNaN(date.getTime()) ? "Saved attempt" : date.toLocaleDateString(undefined, { month: "short", day: "numeric" }); return <button className="recent-practice-item" key={`${attempt.lessonId}-${attempt.at}-${index}`} onClick={() => onOpenLesson(lesson)}><span className="recent-practice-icon"><BookOpen size={17}/></span><span className="recent-practice-copy"><strong>{lesson.title}</strong><small>{lesson.subject} · {dateLabel}</small></span><span className={attempt.correct ? "recent-practice-result is-correct" : "recent-practice-result"}>{attempt.correct ? "Correct" : "Attempted"}</span><ArrowRight className="recent-practice-arrow" size={16}/></button>; })}</div></section>}
+
+    <section className="dashboard-v2-courses"><div className="dashboard-v2-section-heading"><div><span>FOLLOW YOUR CURIOSITY</span><h2>Choose what to learn next</h2></div><button onClick={onExplore}>Explore all <ArrowRight size={15}/></button></div><div className="course-grid">{courses.map((course,index)=><CourseCard key={course.id} course={course} completed={completed} onClick={()=>onCourse(course)} index={index}/>)}</div></section>
   </div>;
 }
 
@@ -355,7 +399,7 @@ function LessonRoom({ lesson, course, attempts, selected, setSelected, feedback,
       <aside className="lesson-studio-rail">
         <button className={`save-lesson studio-save ${saved?"is-saved":""}`} onClick={toggleSaved}><Bookmark size={16} fill={saved?"currentColor":"none"}/>{saved?"Saved in your fieldbook":"Save to fieldbook"}</button>
         <div className="lesson-rail-card"><span>YOUR PROGRESS</span><div className="rail-progress"><i className={completed?"done":""}/></div><strong>{completed?"Concept checked":"In the making"}</strong><p>{completed?"You answered the practice question correctly.":"Work through the example, then test your understanding."}</p></div>
-        <NoggimigoPanel lessonId={lesson.id as "fractions"|"equivalent-fractions"|"algebra-balance"|"photosynthesis"|"circuits"|"phonics"|"emotion-compass"}/>
+        <NoggimigoPanel lessonId={lesson.id}/>
         <div className="lesson-rail-note"><span>LEARNING NOTE</span><p>Understanding grows when you can explain an idea in your own words. Take your time.</p></div>
       </aside>
     </div>
