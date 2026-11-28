@@ -7,88 +7,88 @@
   --noggin-cloud: #DCEAF7;
   --noggin-daydream: #B9C5F2;
   --noggin-buttercream: #F5E6A8;
-  --noggin-muted: #62748D;
+  --noggin-muted: #182943;
   background: var(--noggin-paper);
   color: var(--noggin-ink);
 }
-.noggin-home .figma-public-nav { border-color: #E4EAF1; background: rgba(246,245,240,.96); }
-.noggin-home .figma-brand>span,.noggin-footer .figma-brand>span { background: var(--noggin-blue); color: #fff; }
-.noggin-home .figma-public-nav nav a { color: #61748D; }
+.noggin-home .figma-public-nav { border-color: #DCEAF7; background: rgba(246,245,240,.96); }
+.noggin-home .figma-brand>span,.noggin-footer .figma-brand>span { background: var(--noggin-blue); color: #F6F5F0; }
+.noggin-home .figma-public-nav nav a { color: #182943; }
 .noggin-home .login-link { color: var(--noggin-ink); }
-.noggin-home .get-started { background: var(--noggin-blue); color:#fff; box-shadow:0 4px 12px #2D8CFF20; }
+.noggin-home .get-started { background: var(--noggin-blue); color:#F6F5F0; box-shadow:0 4px 12px #2D8CFF20; }
 .noggin-home .get-started:hover { background:#182943; }
 .noggin-hero { background:var(--noggin-paper); }
 .noggin-hero:before { border-color:var(--noggin-cloud); box-shadow:0 0 0 45px #DCEAF755,0 0 0 90px #DCEAF72B; }
-.noggin-kicker { color:#3977B8; }
+.noggin-kicker { color:#2D8CFF; }
 .noggin-hero-copy .noggin-kicker>span { background:var(--noggin-blue); box-shadow:0 0 0 4px #2D8CFF20; }
 .noggin-hero h1,.noggin-home h2,.noggin-home h3 { color:var(--noggin-ink); }
 .noggin-hero h1 em,.noggin-home h2 em { color:var(--noggin-blue); }
-.noggin-hero-actions>a { color:#49617F; }
+.noggin-hero-actions>a { color:#182943; }
 .noggin-hero-actions>a span { border-color:#DCEAF7; }
-.noggin-hero-note { color:#70839D; }
+.noggin-hero-note { color:#182943; }
 .noggin-hero-note svg { color:var(--noggin-blue); }
-.noggin-hero-art { border-color:#DCEAF7; background:radial-gradient(circle at 76% 17%,#DCEAF7 0 13%,transparent 13.2%),linear-gradient(145deg,#DCEAF7,#DCEAF7); box-shadow:0 20px 55px #1C47700D; }
+.noggin-hero-art { border-color:#DCEAF7; background:radial-gradient(circle at 76% 17%,#DCEAF7 0 13%,transparent 13.2%),linear-gradient(145deg,#DCEAF7,#DCEAF7); box-shadow:0 20px 55px #1829430D; }
 .hero-orbit { border-color:#B9C5F2; }
-.hero-note-card { border-color:#E3EDF8; box-shadow:0 12px 28px #23466B10; }
+.hero-note-card { border-color:#DCEAF7; box-shadow:0 12px 28px #18294310; }
 .hero-note-card strong { color:var(--noggin-ink); }
-.hero-note-label { color:#4C83BF; }
+.hero-note-label { color:#2D8CFF; }
 .hero-note-dots i { background:var(--noggin-daydream); }
-.hero-preview-card { border-color:#DCEAF7; box-shadow:0 20px 52px #23466B12; }
+.hero-preview-card { border-color:#DCEAF7; box-shadow:0 20px 52px #18294312; }
 .hero-mini-mark { background:#DCEAF7; color:var(--noggin-blue); }
-.hero-preview-tag,.hero-preview-subject { color:#4C83BF; }
-.hero-preview-card>p { color:#718198; }
+.hero-preview-tag,.hero-preview-subject { color:#2D8CFF; }
+.hero-preview-card>p { color:#182943; }
 .hero-fraction-circle { border-color:#F5E6A8; background:conic-gradient(var(--noggin-buttercream) 0 75%,#F6F5F0 75% 100%); }
 .hero-fraction-row>div:last-child strong { color:var(--noggin-blue); }
-.hero-preview-footer { border-color:#DCEAF7; color:#718198; }
-.hero-floating-note { border-color:#DCEAF7; box-shadow:0 10px 26px #23466B10; }
+.hero-preview-footer { border-color:#DCEAF7; color:#182943; }
+.hero-floating-note { border-color:#DCEAF7; box-shadow:0 10px 26px #18294310; }
 .hero-floating-note>span { background:var(--noggin-buttercream); color:#182943; }
-.hero-floating-note small { color:#7A8BA2; }
-.noggin-proof-strip { border-color:#DCEAF7; color:#657991; background:#fff; }
+.hero-floating-note small { color:#182943; }
+.noggin-proof-strip { border-color:#DCEAF7; color:#182943; background:#F6F5F0; }
 .noggin-proof-strip i { background:var(--noggin-blue); }
-.noggin-approach { background:#fff; }
+.noggin-approach { background:#F6F5F0; }
 .noggin-section-intro>p,.noggin-paths-heading>p,.flexibility-copy>p { color:var(--noggin-muted); }
-.approach-card { border-color:#E3EDF8; background:#fff; }
-.approach-number { color:#83A9D5; }
+.approach-card { border-color:#DCEAF7; background:#F6F5F0; }
+.approach-number { color:#B9C5F2; }
 .approach-icon { background:#DCEAF7; color:var(--noggin-blue); }
-.approach-card p { color:#687B94; }
-.approach-blue,.approach-mint,.approach-cream { background:#fff; }
-.approach-card:nth-child(2) .approach-icon { background:#B9C5F2; color:#596CA8; }
+.approach-card p { color:#182943; }
+.approach-blue,.approach-mint,.approach-cream { background:#F6F5F0; }
+.approach-card:nth-child(2) .approach-icon { background:#B9C5F2; color:#B9C5F2; }
 .approach-card:nth-child(3) .approach-icon { background:#F5E6A8; color:#182943; }
 .noggin-paths { background:var(--noggin-cloud); }
-.noggin-path-card { border-color:#D4E2F2; background:#fff; }
-.noggin-path-card>span { color:#7B91AD; }
+.noggin-path-card { border-color:#DCEAF7; background:#F6F5F0; }
+.noggin-path-card>span { color:#182943; }
 .noggin-path-card>b,.noggin-text-link { color:var(--noggin-blue); }
-.noggin-path-card p { color:#687B94; }
-.noggin-path-card small { border-color:#DCEAF7; color:#7B8DA5; }
+.noggin-path-card p { color:#182943; }
+.noggin-path-card small { border-color:#DCEAF7; color:#182943; }
 .path-math,.path-science,.path-language,.path-life { border-top:3px solid var(--noggin-blue); }
 .path-science { border-top-color:var(--noggin-daydream); }
 .path-life { border-top-color:#F5E6A8; }
-.noggin-paths-foot { color:#687D98; }
-.noggin-flexibility { background:#fff; }
+.noggin-paths-foot { color:#182943; }
+.noggin-flexibility { background:#F6F5F0; }
 .flexibility-visual { border-color:#DCEAF7; background:linear-gradient(145deg,#DCEAF7,#F6F5F0); }
-.flexibility-sheet { border-color:#DCEAF7; box-shadow:0 20px 45px #23466B10; }
-.flexibility-sheet>span { color:#4C83BF; }
+.flexibility-sheet { border-color:#DCEAF7; box-shadow:0 20px 45px #18294310; }
+.flexibility-sheet>span { color:#2D8CFF; }
 .flexibility-sheet>div strong { color:var(--noggin-blue); }
 .flexibility-rule i,.flexibility-toggle { background:var(--noggin-blue); }
 .noggin-companion { background:var(--noggin-daydream); }
-.companion-orbit { border-color:#A7B5E7; box-shadow:0 0 0 18px #FFFFFF70,0 0 0 38px #FFFFFF45; }
+.companion-orbit { border-color:#B9C5F2; box-shadow:0 0 0 18px #F6F5F070,0 0 0 38px #F6F5F045; }
 .companion-face { background:var(--noggin-ink); box-shadow:0 12px 28px #18294324; }
-.companion-copy>p { color:#394D70; }
-.companion-copy>small { color:#4F6284; }
+.companion-copy>p { color:#182943; }
+.companion-copy>small { color:#182943; }
 .noggin-principles { background:var(--noggin-paper); }
 .principles-heading>p { color:var(--noggin-muted); }
-.principles-grid article { border-color:#E1EBF7; background:#fff; }
+.principles-grid article { border-color:#DCEAF7; background:#F6F5F0; }
 .principle-icon { background:#DCEAF7; color:var(--noggin-blue); }
 .principles-grid article:nth-child(2) .principle-icon { background:#F5E6A8; color:#182943; }
-.principles-grid p { color:#687B94; }
-.noggin-faq { background:#fff; }
+.principles-grid p { color:#182943; }
+.noggin-faq { background:#F6F5F0; }
 .noggin-faq-list,.noggin-faq-list details { border-color:#DCEAF7; }
-.noggin-faq-list details p { color:#687B94; }
+.noggin-faq-list details p { color:#182943; }
 .noggin-final-cta { background:var(--noggin-ink); }
 .noggin-final-cta .noggin-kicker { color:#B9C5F2; }
-.noggin-final-cta p { color:#C3D2E6; }
-.noggin-final-cta .get-started { background:var(--noggin-blue); color:#fff; }
+.noggin-final-cta p { color:#DCEAF7; }
+.noggin-final-cta .get-started { background:var(--noggin-blue); color:#F6F5F0; }
 .noggin-final-cta .get-started:hover { background:#182943; }
-.noggin-footer { border-color:#E4EAF1; background:var(--noggin-paper); }
-.noggin-footer-brand p,.noggin-footer-links a { color:#687B94; }
-.noggin-footer>small { border-color:#E4EAF1; color:#7C8DA4; }
+.noggin-footer { border-color:#DCEAF7; background:var(--noggin-paper); }
+.noggin-footer-brand p,.noggin-footer-links a { color:#182943; }
+.noggin-footer>small { border-color:#DCEAF7; color:#182943; }
