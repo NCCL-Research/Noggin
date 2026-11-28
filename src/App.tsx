@@ -146,95 +146,78 @@ export default function App() {
 
 
 function PublicLanding({ onEnter, onExplore }: { onEnter: () => void; onExplore: () => void }) {
-  return <main className="public-site figma-public noggin-home" id="top">
-    <header className="figma-public-nav">
-      <a className="figma-brand" href="#top" aria-label="Noggin home"><span><Brain size={21}/></span><strong>Noggin</strong></a>
-      <nav aria-label="Public navigation"><a href="#approach">Approach</a><a href="#learning-paths">Explore</a><a href="#noggimigo">Noggimigo</a><a href="#principles">Our principles</a></nav>
-      <div className="figma-nav-actions"><button className="login-link" onClick={onEnter}>Open demo</button><button className="get-started" onClick={onExplore}>Explore lessons <ArrowRight size={16}/></button></div>
+  return <main className="public-site noggin-v2" id="top">
+    <header className="n2-nav">
+      <a className="n2-brand" href="#top" aria-label="Noggin home"><span><Brain size={22}/></span><strong>noggin</strong></a>
+      <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#explore">Explore</a><a href="#noggimigo">Noggimigo</a><a href="#principles">Our principles</a></nav>
+      <div className="n2-nav-actions"><button className="n2-quiet" onClick={onEnter}>Open demo</button><button className="n2-button" onClick={onExplore}>Explore lessons <ArrowRight size={16}/></button></div>
     </header>
 
-    <section className="noggin-hero">
-      <div className="noggin-hero-copy">
-        <span className="noggin-kicker"><span/> LEARNING, WITH ROOM TO THINK</span>
-        <h1>Different minds.<br/><em>More ways forward.</em></h1>
-        <p>Noggin is a learning space built around clear explanations, thoughtful practice and choices that let learners shape how they engage.</p>
-        <div className="noggin-hero-actions"><button className="get-started" onClick={onExplore}>Explore the learning space <ArrowRight size={16}/></button><a href="#approach">See how it works <span>↓</span></a></div>
-        <div className="noggin-hero-note"><ShieldCheck size={15}/> No streak pressure. No fixed learner labels. Your pace, your progress.</div>
+    <section className="n2-hero">
+      <div className="n2-hero-copy">
+        <div className="n2-eyebrow"><span/> A LEARNING SPACE WITH ROOM TO THINK</div>
+        <h1>Make room<br/>for <em>your kind</em><br/>of curious.</h1>
+        <p className="n2-lede">Clear explanations. Thoughtful practice. Support you can shape. Noggin gives learners more than one way to move through an idea.</p>
+        <div className="n2-hero-actions"><button className="n2-button n2-button-large" onClick={onExplore}>Find something to learn <ArrowRight size={17}/></button><button className="n2-play-link" onClick={onEnter}><span><Play size={13} fill="currentColor"/></span> Take a look around</button></div>
+        <div className="n2-trust-line"><ShieldCheck size={16}/> No streak pressure. No fixed learner labels. Your pace, your progress.</div>
       </div>
-      <div className="noggin-hero-art" aria-label="Illustration of a Noggin lesson preview">
-        <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
-        <div className="hero-note-card"><span className="hero-note-label">A LITTLE PROGRESS</span><strong>One idea<br/>at a time.</strong><div className="hero-note-dots"><i/><i/><i/><i/></div></div>
-        <div className="hero-preview-card">
-          <div className="hero-preview-top"><span className="hero-mini-mark"><Brain size={15}/></span><b>Learning space</b><span className="hero-preview-tag">LESSON 01</span></div>
-          <div className="hero-preview-subject">MATHEMATICS <i/> BEGINNER</div>
-          <h2>Fractions are numbers, not just slices</h2>
+      <div className="n2-hero-scene" aria-label="A preview of a Noggin lesson about fractions">
+        <div className="n2-scene-scribble">curiosity<br/>looks good<br/>on you <span>✳</span></div>
+        <div className="n2-scene-index">FIELD NOTE <b>001</b></div>
+        <div className="n2-lesson-window">
+          <div className="n2-window-top"><span className="n2-window-mark"><Brain size={15}/></span><b>Today, let's explore</b><span className="n2-window-dots">•••</span></div>
+          <div className="n2-lesson-meta"><span>MATHEMATICS</span><i/> <span>FOUNDATIONS</span></div>
+          <h2>Fractions are numbers, not just slices.</h2>
           <p>A fraction describes a quantity made from equal parts of a whole.</p>
-          <div className="hero-fraction-row"><div className="hero-fraction-circle"><i/><i/><i/><i/></div><div><strong>3/4</strong><small>three equal parts out of four</small></div></div>
-          <div className="hero-preview-footer"><span><CheckCircle2 size={14}/> Worked example</span><span>Practice follows <ArrowRight size={13}/></span></div>
+          <div className="n2-fraction-demo"><div className="n2-fraction-pie"><i/><i/><i/><i/></div><div><strong>3/4</strong><small>three equal parts<br/>out of four</small></div><span className="n2-fraction-note">A whole, shared fairly.</span></div>
+          <div className="n2-window-bottom"><span><CheckCircle2 size={14}/> Worked example</span><span>Practice next <ArrowRight size={13}/></span></div>
         </div>
-        <div className="hero-floating-note"><span><Lightbulb size={16}/></span><div><b>Take your time</b><small>Learning has no timer here.</small></div></div>
+        <div className="n2-sticky-note"><span>✦</span><b>It's okay to pause.</b><small>Learning isn't a race.</small></div>
+        <div className="n2-scene-orbit n2-orbit-a"/><div className="n2-scene-orbit n2-orbit-b"/>
+      </div>
+      <div className="n2-hero-bottom"><span>THOUGHTFUL BY DESIGN</span><span>01 — UNDERSTAND</span><span>02 — EXPLORE</span><span>03 — TRY IT YOURSELF</span></div>
+    </section>
+
+    <section className="n2-manifesto" id="how">
+      <div className="n2-section-tag">01 / THE NOGGIN WAY</div>
+      <div className="n2-manifesto-main"><h2>Learning isn't one-size-fits-all.<br/><em>It shouldn't feel that way, either.</em></h2><p>Some days you need a worked example. Sometimes a hint is enough. Sometimes you just need a little more time with the idea. Noggin is built to make those choices feel normal.</p></div>
+      <div className="n2-method-grid">
+        <article><span className="n2-method-no">A</span><div className="n2-method-icon"><BookOpen size={21}/></div><h3>Get the idea</h3><p>Start with a clear objective and an explanation focused on the concept—not unnecessary noise.</p></article>
+        <article className="n2-method-featured"><span className="n2-method-no">B</span><div className="n2-method-icon"><Lightbulb size={21}/></div><h3>See the thinking</h3><p>Worked examples make the steps visible, so the reasoning matters as much as the answer.</p><span className="n2-featured-stamp">TAKE YOUR TIME ✳</span></article>
+        <article><span className="n2-method-no">C</span><div className="n2-method-icon"><CheckCircle2 size={21}/></div><h3>Try it yourself</h3><p>Practice gives you feedback and an explanation you can return to whenever you need.</p></article>
       </div>
     </section>
 
-    <section className="noggin-proof-strip" aria-label="What Noggin brings together">
-      <span>One learning space</span><i/><span>Clear explanations</span><i/><span>Practice with feedback</span><i/><span>Flexible preferences</span>
-    </section>
-
-    <section className="noggin-approach" id="approach">
-      <div className="noggin-section-intro"><span className="noggin-kicker">THE NOGGIN APPROACH</span><h2>Structure when you need it.<br/><em>Flexibility when you don't.</em></h2><p>Learning can feel more manageable when the next step is clear, the explanation makes sense, and there's room to pause or try again.</p></div>
-      <div className="noggin-approach-grid">
-        <article className="approach-card approach-blue"><span className="approach-number">01</span><div className="approach-icon"><BookOpen size={22}/></div><h3>Understand the idea</h3><p>Lessons begin with a clear objective and a focused explanation of the concept.</p></article>
-        <article className="approach-card approach-mint"><span className="approach-number">02</span><div className="approach-icon"><Lightbulb size={22}/></div><h3>See it worked through</h3><p>Step-by-step examples make the reasoning visible, not just the final answer.</p></article>
-        <article className="approach-card approach-cream"><span className="approach-number">03</span><div className="approach-icon"><CheckCircle2 size={22}/></div><h3>Try it for yourself</h3><p>Practice questions give feedback and an explanation you can revisit.</p></article>
+    <section className="n2-explore" id="explore">
+      <div className="n2-explore-head"><div><div className="n2-section-tag">02 / THE STARTER COLLECTION</div><h2>Pick a thread.<br/><em>See where it goes.</em></h2></div><p>A growing collection of lessons across different subjects. Start with a question that catches your attention.</p></div>
+      <div className="n2-subject-grid">
+        <article className="n2-subject n2-subject-math"><div className="n2-subject-top"><span>01 / MATHEMATICS</span><b>∑</b></div><h3>Patterns, numbers<br/>&amp; possibilities.</h3><p>Explore fractions, equivalence and the logic behind equations.</p><small>2 courses · 3 lessons</small></article>
+        <article className="n2-subject n2-subject-science"><div className="n2-subject-top"><span>02 / SCIENCE</span><b>✳</b></div><h3>Little systems.<br/>Big questions.</h3><p>Follow energy through plants and trace a complete circuit.</p><small>2 courses · 2 lessons</small></article>
+        <article className="n2-subject n2-subject-language"><div className="n2-subject-top"><span>03 / LANGUAGE</span><b>Aa</b></div><h3>Sounds become<br/>something.</h3><p>Explore how speech sounds connect to letters and spelling.</p><small>1 course · 1 lesson</small></article>
+        <article className="n2-subject n2-subject-life"><div className="n2-subject-top"><span>04 / LIFE SKILLS</span><b>◎</b></div><h3>Understand what<br you're feeling.</h3><p>Build language for emotions and practise thoughtful reflection.</p><small>1 course · 1 lesson</small></article>
       </div>
+      <div className="n2-collection-foot"><span>THE CURRENT COLLECTION · 6 COURSES · 7 LESSONS</span><button className="n2-inline-link" onClick={onExplore}>Browse all lessons <ArrowRight size={15}/></button></div>
     </section>
 
-    <section className="noggin-paths" id="learning-paths">
-      <div className="noggin-paths-heading"><div><span className="noggin-kicker">START SOMEWHERE INTERESTING</span><h2>Follow a question.<br/><em>Find your next idea.</em></h2></div><p>Explore the starter collection of lessons currently available in Noggin. More learning paths can be added as the curriculum grows.</p></div>
-      <div className="noggin-path-grid">
-        <article className="noggin-path-card path-math"><span>01 / MATHEMATICS</span><b>∑</b><h3>Patterns &amp; problem-solving</h3><p>Fractions, equivalence and the logic behind equations.</p><small>2 courses · 3 lessons</small></article>
-        <article className="noggin-path-card path-science"><span>02 / SCIENCE</span><b>⚛</b><h3>Explore how things work</h3><p>Follow energy through plants and trace a complete circuit.</p><small>2 courses · 2 lessons</small></article>
-        <article className="noggin-path-card path-language"><span>03 / LANGUAGE</span><b>Aa</b><h3>Sounds, words &amp; meaning</h3><p>Explore how speech sounds connect to letters and spelling.</p><small>1 course · 1 lesson</small></article>
-        <article className="noggin-path-card path-life"><span>04 / LIFE SKILLS</span><b>◎</b><h3>Emotions &amp; reflection</h3><p>Build language for feelings and practise thoughtful reflection.</p><small>1 course · 1 lesson</small></article>
-      </div>
-      <div className="noggin-paths-foot"><span>Starter curriculum · 6 courses · 7 lessons</span><button className="noggin-text-link" onClick={onExplore}>Browse the learning space <ArrowRight size={15}/></button></div>
+    <section className="n2-choice">
+      <div className="n2-choice-art"><div className="n2-choice-card"><div className="n2-choice-card-head"><span>YOUR SPACE, YOUR SETTINGS</span><span>•••</span></div><div className="n2-setting-line"><span>Lesson pace</span><b>Balanced</b></div><div className="n2-setting-track"><i/></div><div className="n2-setting-line"><span>Visual explanations</span><b className="n2-on">On <Check size={12}/></b></div><div className="n2-setting-switch"><i/></div><div className="n2-choice-card-foot"><span>↳</span> Change these whenever you like.</div></div><span className="n2-choice-doodle">a little<br/>more you <b>✳</b></span></div>
+      <div className="n2-choice-copy"><div className="n2-section-tag">03 / MAKE IT YOURS</div><h2>Support that<br/><em>leaves you in charge.</em></h2><p>Choose a lesson pace, switch visual explanations on or off, and decide what kind of optional support you want. These are preferences—not labels, diagnoses, or assumptions about ability.</p><button className="n2-inline-link" onClick={onEnter}>Explore the learning demo <ArrowRight size={15}/></button></div>
     </section>
 
-    <section className="noggin-flexibility">
-      <div className="flexibility-visual"><div className="flexibility-sheet"><span>YOUR LEARNING PREFERENCES</span><div><b>Lesson pacing</b><strong>Balanced</strong></div><div className="flexibility-rule"><i/></div><div><b>Visual explanations</b><strong className="enabled-label">On <Check size={13}/></strong></div><div className="flexibility-toggle"><i/></div><small>Preferences can be changed whenever you like.</small></div><div className="flexibility-spark">✳</div></div>
-      <div className="flexibility-copy"><span className="noggin-kicker">A SPACE YOU CAN ADJUST</span><h2>Different ways in.<br/><em>Same respect for every learner.</em></h2><p>Choose a comfortable lesson pace and switch visual explanations on or off. These are simple presentation preferences—not labels, diagnoses, or assumptions about what a learner can do.</p><button className="noggin-text-link" onClick={onEnter}>Open the learning demo <ArrowRight size={15}/></button></div>
+    <section className="n2-noggimigo" id="noggimigo">
+      <div className="n2-nog-art"><div className="n2-nog-halo"/><div className="n2-nog-body"><span/><span/></div><i className="n2-nog-star">✦</i><i className="n2-nog-spark">✳</i></div>
+      <div className="n2-nog-copy"><div className="n2-section-tag">04 / A COMPANION, NOT A REQUIREMENT</div><h2>Meet Noggimigo.</h2><p className="n2-nog-lede">A little help, when you want it.</p><p>Noggimigo is Noggin's optional AI tutoring companion in supported lessons. Ask a question or request another explanation while you work through an idea.</p><small>AI-generated responses can be mistaken. You can always return to the lesson's own explanations and worked examples.</small></div>
     </section>
 
-    <section className="noggin-companion" id="noggimigo">
-      <div className="companion-mark"><div className="companion-orbit"/><div className="companion-face"><span>•</span><span>•</span><i/></div><div className="companion-star">✦</div></div>
-      <div className="companion-copy"><span className="noggin-kicker">MEET YOUR OPTIONAL STUDY COMPANION</span><h2>A little help, when you want it.</h2><p>Noggimigo is Noggin's AI tutoring companion, available from supported lessons. Ask a question or request another explanation while you work through an idea.</p><small>Noggimigo is an optional support tool. It can make mistakes, so lesson content and worked explanations remain available to check.</small></div>
+    <section className="n2-principles" id="principles">
+      <div className="n2-principles-head"><div className="n2-section-tag">05 / WHAT WE BELIEVE</div><h2>Curiosity deserves<br/><em>careful technology.</em></h2><p>We want learning tools to be useful, respectful and honest about what they can—and cannot—know.</p></div>
+      <div className="n2-principle-list"><article><span>01</span><div><h3>Choice stays with the learner.</h3><p>Support prompts and presentation preferences are optional. Learners remain in control.</p></div><b>↗</b></article><article><span>02</span><div><h3>Evidence before assumptions.</h3><p>We work from observable interactions, not fixed learning-style labels or guesses about ability.</p></div><b>↗</b></article><article><span>03</span><div><h3>Technology has boundaries.</h3><p>AI can assist, but it can also be wrong. We make room for checking, questioning and human judgement.</p></div><b>↗</b></article></div>
     </section>
 
-    <section className="noggin-principles" id="principles">
-      <div className="principles-heading">
-        <span className="noggin-kicker">BUILT AROUND PEOPLE, NOT PROFILES</span>
-        <h2>Support should be useful.<br/><em>And honest about its limits.</em></h2>
-        <p>Noggin is being developed with learner agency, accessibility and responsible technology at its centre.</p>
-      </div>
-      <div className="principles-grid">
-        <article><span className="principle-icon"><ShieldCheck size={20}/></span><h3>Choice stays with the learner</h3><p>Support prompts and presentation preferences are optional. Learners can change their settings and continue without them.</p></article>
-        <article><span className="principle-icon"><BookOpen size={20}/></span><h3>Evidence before assumptions</h3><p>We work from observable learning interactions—not diagnoses, fixed learning-style labels or guesses about ability.</p></article>
-        <article><span className="principle-icon"><Lightbulb size={20}/></span><h3>Technology with boundaries</h3><p>Noggimigo can help explain and guide, but generated wording can be wrong. Lesson content and deterministic checks remain important.</p></article>
-      </div>
-    </section>
+    <section className="n2-faq" id="faq"><div><div className="n2-section-tag">06 / GOOD TO KNOW</div><h2>Questions are<br/><em>part of learning.</em></h2></div><div className="n2-faq-list"><details><summary>Is Noggin designed for one kind of learner?</summary><p>No. Noggin aims to offer clear structure and adjustable presentation preferences without assuming every learner needs the same thing.</p></details><details><summary>Is the curriculum complete?</summary><p>Not yet. The current starter collection contains six courses and seven lessons, and is still being developed.</p></details><details><summary>Do I have to use Noggimigo?</summary><p>No. Noggimigo is optional and appears in supported lessons. You can use the lesson explanations and practice without opening the tutor.</p></details><details><summary>Does Noggin have accounts and cloud sync?</summary><p>The current learning demo stores progress and preferences in this browser. Accounts and cross-device progress are not available yet.</p></details></div></section>
 
-    <section className="noggin-faq" id="faq">
-      <div><span className="noggin-kicker">A FEW THINGS YOU MAY BE WONDERING</span><h2>Good questions<br/><em>belong here.</em></h2></div>
-      <div className="noggin-faq-list">
-        <details><summary>Is Noggin designed for one kind of learner?</summary><p>No. Noggin aims to offer clear structure and adjustable presentation preferences without assuming every learner needs the same thing.</p></details>
-        <details><summary>Does Noggin currently have a full curriculum?</summary><p>Not yet. The current experience is an early starter collection with six courses and seven lessons. The curriculum is still being developed.</p></details>
-        <details><summary>Do I need to use Noggimigo?</summary><p>No. Noggimigo is optional and appears in supported lessons. You can use the lesson explanations and practice without opening the tutor.</p></details>
-        <details><summary>Is this a finished account-based platform?</summary><p>The current learning demo stores progress and preferences in this browser. Accounts and cross-device progress are not available yet.</p></details>
-      </div>
-    </section>
-
-    <section className="noggin-final-cta"><div><span className="noggin-kicker">YOUR NEXT STEP CAN BE A SMALL ONE</span><h2>Curiosity is a good place to begin.</h2><p>Open the learning space and explore the lessons currently available.</p></div><button className="get-started" onClick={onExplore}>Explore Noggin <ArrowRight size={16}/></button></section>
-    <footer className="noggin-footer"><div className="noggin-footer-brand"><a className="figma-brand" href="#top"><span><Brain size={21}/></span><strong>Noggin</strong></a><p>Learning that makes room for different minds.</p></div><div className="noggin-footer-links"><a href="#approach">Our approach</a><a href="#learning-paths">Learning paths</a><a href="#noggimigo">Noggimigo</a><a href="#principles">Our principles</a><a href="#faq">Questions</a></div><small>Early learning demo · Progress and preferences are stored in this browser</small></footer>
+    <section className="n2-final"><div><div className="n2-section-tag">A GOOD PLACE TO BEGIN</div><h2>Follow your curiosity.</h2><p>Start with one idea. See what you make of it.</p></div><button className="n2-button n2-button-large" onClick={onExplore}>Explore Noggin <ArrowRight size={17}/></button><span className="n2-final-star">✳</span></section>
+    <footer className="n2-footer"><div className="n2-footer-brand"><a className="n2-brand" href="#top"><span><Brain size={21}/></span><strong>noggin</strong></a><p>Learning with room for different minds.</p></div><nav aria-label="Footer navigation"><a href="#how">How it works</a><a href="#explore">Explore</a><a href="#noggimigo">Noggimigo</a><a href="#principles">Our principles</a><a href="#faq">FAQ</a></nav><small>Early learning demo · Progress and preferences are stored in this browser</small></footer>
   </main>;
 }
 function Dashboard({ completed, accuracy, attemptCount, attempts, hasStarted, resumeLesson, onResume, onOpenLesson, onCourse, onExplore }: {
