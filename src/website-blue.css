@@ -1,0 +1,80 @@
+/* Noggin public website — calm blue identity. */
+.noggin-home{
+  --noggin-ink:#172b4d;
+  --noggin-muted:#62748d;
+  --noggin-blue:#2d8cff;
+  --noggin-mint:#eaf3ff;
+  --noggin-paper:#f7faff;
+  background:var(--noggin-paper);
+  color:var(--noggin-ink);
+}
+.noggin-home .figma-public-nav{border-color:#e4edf8;background:rgba(255,255,255,.94)}
+.noggin-home .figma-brand>span,.noggin-footer .figma-brand>span{background:#2d8cff;color:#fff}
+.noggin-home .figma-public-nav nav a{color:#61748d}
+.noggin-home .login-link{color:#233a5c}
+.noggin-home .get-started{background:#2d8cff;box-shadow:0 4px 12px #2d8cff20}
+.noggin-home .get-started:hover{background:#1976e8}
+.noggin-hero{background:#f7faff}
+.noggin-hero:before{border-color:#dceaff;box-shadow:0 0 0 45px #dceaff45,0 0 0 90px #dceaff25}
+.noggin-kicker{color:#3977b8}
+.noggin-hero-copy .noggin-kicker>span{background:#2d8cff;box-shadow:0 0 0 4px #2d8cff20}
+.noggin-hero-actions>a{color:#49617f}
+.noggin-hero-actions>a span{border-color:#d5e4f6}
+.noggin-hero-note{color:#70839d}
+.noggin-hero-note svg{color:#2d8cff}
+.noggin-hero-art{border-color:#dce9f8;background:radial-gradient(circle at 76% 17%,#e3efff 0 13%,transparent 13.2%),linear-gradient(145deg,#edf5ff,#eaf2fc);box-shadow:0 20px 55px #1c47700d}
+.hero-orbit{border-color:#bfd8f7}
+.hero-note-card{border-color:#e3edf8;box-shadow:0 12px 28px #23466b10}
+.hero-note-card strong{color:var(--noggin-ink)}
+.hero-note-label{color:#4c83bf}
+.hero-note-dots i{background:#c5ddfa}
+.hero-preview-card{border-color:#e0eaf6;box-shadow:0 20px 52px #23466b12}
+.hero-mini-mark{background:#edf5ff;color:#2d8cff}
+.hero-preview-tag,.hero-preview-subject{color:#4c83bf}
+.hero-preview-card>p{color:#718198}
+.hero-preview-footer{border-color:#edf2f8;color:#718198}
+.hero-floating-note{border-color:#e0eaf6;box-shadow:0 10px 26px #23466b10}
+.hero-floating-note>span{background:#edf5ff;color:#2d8cff}
+.hero-floating-note small{color:#7a8ba2}
+.noggin-proof-strip{border-color:#e4edf8;color:#657991}
+.noggin-proof-strip i{background:#2d8cff}
+.noggin-section-intro>p,.noggin-paths-heading>p,.flexibility-copy>p{color:var(--noggin-muted)}
+.approach-card{border-color:#e3edf8;background:#fff}
+.approach-number{color:#83a9d5}
+.approach-icon{background:#edf5ff;color:#2d8cff}
+.approach-card p{color:#687b94}
+.approach-blue,.approach-mint,.approach-cream{background:#fff}
+.noggin-paths{background:#edf5ff}
+.noggin-path-card{border-color:#dce9f8;background:#fff}
+.noggin-path-card>span{color:#7b91ad}
+.noggin-path-card>b,.noggin-text-link{color:#2d8cff}
+.noggin-path-card p{color:#687b94}
+.noggin-path-card small{border-color:#e4edf8;color:#7b8da5}
+.path-math,.path-science,.path-language,.path-life{border-top:3px solid #2d8cff}
+.noggin-paths-foot{color:#687d98}
+.noggin-flexibility{background:#fff}
+.flexibility-visual{border-color:#e0eaf6;background:linear-gradient(145deg,#edf5ff,#f5f9ff)}
+.flexibility-sheet{border-color:#e0eaf6;box-shadow:0 20px 45px #23466b10}
+.flexibility-sheet>span{color:#4c83bf}
+.flexibility-rule i,.flexibility-toggle{background:#2d8cff}
+.noggin-companion{background:#edf5ff}
+.companion-orbit{border-color:#cfe1f7;box-shadow:0 0 0 18px #ffffff70,0 0 0 38px #ffffff45}
+.companion-face{background:#2d8cff;box-shadow:0 12px 28px #2d8cff24}
+.companion-copy>p{color:#5f7592}
+.companion-copy>small{color:#7187a1}
+.noggin-principles{background:#f7faff}
+.principles-heading>p{color:var(--noggin-muted)}
+.principles-grid article{border-color:#e1ebf7;background:#fff}
+.principle-icon{background:#edf5ff;color:#2d8cff}
+.principles-grid p{color:#687b94}
+.noggin-faq{background:#fff}
+.noggin-faq-list,.noggin-faq-list details{border-color:#e4edf8}
+.noggin-faq-list details p{color:#687b94}
+.noggin-final-cta{background:#172b4d}
+.noggin-final-cta .noggin-kicker{color:#a9d0ff}
+.noggin-final-cta p{color:#c3d2e6}
+.noggin-final-cta .get-started{background:#2d8cff;color:#fff}
+.noggin-final-cta .get-started:hover{background:#1976e8}
+.noggin-footer{border-color:#e4edf8;background:#f7faff}
+.noggin-footer-brand p,.noggin-footer-links a{color:#687b94}
+.noggin-footer>small{border-color:#e4edf8;color:#7c8da4}
