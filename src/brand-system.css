@@ -44,3 +44,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .noggin-stat,.noggin-stat.lessons,.noggin-stat.streak,.streak-banner{background:var(--nc)!important;border-color:var(--nl)!important;color:var(--ni)!important}
 .noggin-stat .stat-icon,.noggin-stat.lessons .stat-icon,.noggin-stat.streak .stat-icon{background:var(--nb)!important;color:var(--np)!important}
 .noggin-bubble p b{color:var(--nb)!important}.focus-action{background:var(--nb)!important;color:var(--np)!important}
+
+/* Final sweep: legacy text links and secondary action buttons inherit brand blue. */
+.text-button,.noggin-text-link,.course-lesson-row .text-button,.saved-row .text-button{color:var(--nb)!important}
+.text-button:hover,.noggin-text-link:hover,.course-lesson-row .text-button:hover{color:var(--ni)!important}
+.lesson-rail-note>span,.lesson-studio-subject i{color:var(--nb)!important}
+.public-secondary span,.proof-mark{color:var(--nb)!important}
+.public-secondary,.noggin-hero-actions>a{color:var(--ni)!important}
