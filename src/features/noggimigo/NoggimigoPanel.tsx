@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Lightbulb, LoaderCircle, Sparkles, Wifi, WifiOff } from "lucide-react";
 import "./NoggimigoPanel.css";
 
-type LessonId = "fractions" | "equivalent-fractions" | "algebra-balance" | "photosynthesis" | "circuits" | "phonics" | "emotion-compass";
+type LessonId = string;
 type Prompt = { completed?: boolean; lesson_id?: string; title?: string; question?: string; progress?: string; message?: string };
 type SessionPayload = {
   session_id: string;
@@ -45,7 +45,18 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<SessionPayload["result"] | null>(null);
 
+  const supported = Boolean(lessonMap[lessonId]);
+
   useEffect(() => {
+    if (!lessonMap[lessonId]) {
+      setSession(null);
+      setFeedback(null);
+      setHint("");
+      setAnswer("");
+      setError("");
+      setBusy(false);
+      return;
+    }
     const controller = new AbortController();
     setSession(null);
     setFeedback(null);
@@ -113,8 +124,9 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
           {error ? "Offline" : "Connected"}
         </span>
       </div>
-      {busy && !session ? <div className="noggimigo-loading"><LoaderCircle size={16}/> Starting your lesson…</div> : null}
-      {error ? <p className="noggimigo-error" role="status">{error} Start the Python API to use guided tutoring.</p> : null}
+      {!supported ? <p className="noggimigo-unavailable" role="status">Guided practice for this subject is not in Noggimigo’s supported curriculum yet. Current engine lessons: fractions, algebra and patterns.</p> : null}
+      {busy && !session && supported ? <div className="noggimigo-loading"><LoaderCircle size={16}/> Starting your lesson…</div> : null}
+      {error ? <p className="noggimigo-error" role="status">{error} Check that the Noggin API is running and the site origin is allowed.</p> : null}
       {session ? <>
         <div className="noggimigo-progress"><span>{session.lesson.topic}</span><span>{session.prompt.progress || (session.prompt.completed ? "Complete" : "")}</span></div>
         <p className="noggimigo-question">{session.prompt.completed ? "You have reached the end of this guided practice." : session.prompt.question}</p>
