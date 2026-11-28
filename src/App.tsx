@@ -194,7 +194,7 @@ function PublicLanding({ onEnter, onExplore }: { onEnter: () => void; onExplore:
         <article className="n2-subject n2-subject-math"><div className="n2-subject-top"><span>01 / MATHEMATICS</span><b>∑</b></div><h3>Patterns, numbers<br/>&amp; possibilities.</h3><p>Explore fractions, equivalence and the logic behind equations.</p><small>2 courses · 3 lessons</small></article>
         <article className="n2-subject n2-subject-science"><div className="n2-subject-top"><span>02 / SCIENCE</span><b>✳</b></div><h3>Little systems.<br/>Big questions.</h3><p>Follow energy through plants and trace a complete circuit.</p><small>2 courses · 2 lessons</small></article>
         <article className="n2-subject n2-subject-language"><div className="n2-subject-top"><span>03 / LANGUAGE</span><b>Aa</b></div><h3>Sounds become<br/>something.</h3><p>Explore how speech sounds connect to letters and spelling.</p><small>1 course · 1 lesson</small></article>
-        <article className="n2-subject n2-subject-life"><div className="n2-subject-top"><span>04 / LIFE SKILLS</span><b>◎</b></div><h3>Understand what<br you're feeling.</h3><p>Build language for emotions and practise thoughtful reflection.</p><small>1 course · 1 lesson</small></article>
+        <article className="n2-subject n2-subject-life"><div className="n2-subject-top"><span>04 / LIFE SKILLS</span><b>◎</b></div><h3>Understand what<br/>you're feeling.</h3><p>Build language for emotions and practise thoughtful reflection.</p><small>1 course · 1 lesson</small></article>
       </div>
       <div className="n2-collection-foot"><span>THE CURRENT COLLECTION · 6 COURSES · 7 LESSONS</span><button className="n2-inline-link" onClick={onExplore}>Browse all lessons <ArrowRight size={15}/></button></div>
     </section>
