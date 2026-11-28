@@ -1,0 +1,53 @@
+/* Noggin unified design system: Curious Blue, Buttercream, Ink Navy, Daydream, Cloud Blue, Paper. */
+:root{--nb:#2D8CFF;--ny:#F5E6A8;--ni:#182943;--nd:#B9C5F2;--nc:#DCEAF7;--np:#F6F5F0;--nm:rgba(24,41,67,.66);--nl:rgba(24,41,67,.14)}
+html,body,#root,.app-shell,.main-area{min-height:100%;background:var(--np)!important;color:var(--ni)!important}
+button,input,select,textarea{accent-color:var(--nb)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(45,140,255,.5);outline-offset:3px}
+.learner-topnav{background:var(--np)!important;border-color:var(--nl)!important;box-shadow:none!important}
+.learner-brand,.learner-brand strong{color:var(--ni)!important}.learner-brand-mark{background:var(--nb)!important;color:var(--np)!important}
+.learner-links button{color:var(--nm)!important}.learner-links button:hover,.learner-links button.active{background:var(--nc)!important;color:var(--ni)!important}
+.status-chip{background:var(--nc)!important;border:1px solid var(--nl)!important;color:var(--ni)!important}
+.learner-icon-button{background:var(--nc)!important;color:var(--ni)!important}.learner-avatar{background:var(--nb)!important;color:var(--np)!important}
+.dashboard-v2{--dash-blue:var(--nb);--dash-butter:var(--ny);--dash-ink:var(--ni);--dash-daydream:var(--nd);--dash-cloud:var(--nc);--dash-paper:var(--np);background:var(--np)!important;color:var(--ni)!important}
+.dashboard-v2-hero{background:var(--nc)!important;border-color:var(--nl)!important}.dashboard-v2-hero:after{border-color:rgba(45,140,255,.3)!important;box-shadow:0 0 0 28px rgba(185,197,242,.22),0 0 0 58px rgba(220,234,247,.4)!important}
+.dashboard-v2-primary,.dashboard-v2-resume-action{background:var(--nb)!important;border-color:var(--nb)!important;color:var(--np)!important}.dashboard-v2-primary:hover{background:var(--ni)!important;border-color:var(--ni)!important}
+.dashboard-v2-secondary{color:var(--ni)!important}
+.dashboard-v2-companion,.dashboard-v2-progress-card,.dashboard-v2-stat,.dashboard-v2-resume{background:var(--np)!important;border-color:var(--nl)!important;box-shadow:none!important}
+.dashboard-v2-mascot-wrap,.dashboard-v2-stat-icon,.dashboard-v2-resume-mark{background:var(--nc)!important;color:var(--nb)!important}
+.dashboard-v2-companion-copy>span,.dashboard-v2-companion-copy>p,.dashboard-v2-card-heading,.dashboard-v2-progress-card>small,.dashboard-v2-stat>small,.dashboard-v2-note,.dashboard-v2-resume-copy em{color:var(--nm)!important}
+.dashboard-v2-sparkle{color:var(--nb)!important}.dashboard-v2-progress-track,.dashboard-v2 .field-course-top{background:var(--nc)!important}
+.dashboard-v2-progress-track i,.dashboard-v2 .field-course .progress-track span{background:var(--nb)!important}
+.dashboard-v2 .field-course{background:var(--np)!important;border-color:var(--nl)!important}.dashboard-v2 .field-course-top{color:var(--ni)!important}
+.dashboard-v2 .field-course-top svg,.dashboard-v2 .field-course-symbol{color:var(--nb)!important}.dashboard-v2 .field-course-symbol{background:var(--nd)!important}
+.dashboard-v2 .field-course .course-action{color:var(--nb)!important;border-color:var(--nl)!important}
+.field-course,.curriculum-grid .field-course,.noggin-dashboard .field-course{background:var(--np)!important;border-color:var(--nl)!important;box-shadow:none!important}
+.field-course-top,.curriculum-grid .field-course-top,.noggin-dashboard .field-course-top{background:var(--nc)!important;color:var(--ni)!important}
+.field-course-top svg,.field-course-symbol,.curriculum-grid .field-course-symbol{color:var(--nb)!important}.field-course-symbol,.curriculum-grid .field-course-symbol{background:var(--nd)!important}
+.field-course .progress-track,.curriculum-grid .progress-track{background:var(--nc)!important}.field-course .progress-track span,.curriculum-grid .progress-track span{background:var(--nb)!important}
+.field-course .course-action,.curriculum-grid .course-action{color:var(--nb)!important;border-color:var(--nl)!important}
+.course-overview-hero,.lesson-studio-heading{background:var(--nc)!important;border-color:var(--nl)!important;box-shadow:none!important}
+.course-overview-art,.course-lesson-number,.lesson-objective,.lesson-visual.studio-visual,.studio-visual.visual-blue,.studio-visual.visual-violet,.studio-visual.visual-green,.studio-visual.visual-amber,.studio-visual.visual-coral,.studio-visual.visual-pink{background:var(--nd)!important;color:var(--ni)!important}
+.course-lesson-number.is-done{background:var(--nc)!important;color:var(--ni)!important}
+.lesson-studio-count b,.lesson-studio-subject span{color:var(--nb)!important}.lesson-studio-subject i{background:var(--nb)!important}
+.lesson-workbench,.studio-question,.reflection-card,.lesson-rail-card,.lesson-rail-note{background:var(--np)!important;border:1px solid var(--nl)!important;border-radius:18px!important;box-shadow:none!important}
+.workbench-heading{border-color:var(--nl)!important}.workbench-heading span:last-child{color:var(--nm)!important}
+.visual-concept{color:var(--ni)!important}.answer-option{background:var(--np)!important;border-color:var(--nl)!important;color:var(--ni)!important}
+.answer-option.selected,.answer-option.answer-correct{border-color:var(--nb)!important;background:var(--nc)!important;color:var(--ni)!important}
+.option-letter{background:var(--nc)!important;color:var(--ni)!important}
+.check-button,.primary-button,.public-primary{background:var(--nb)!important;color:var(--np)!important;border-color:var(--nb)!important;box-shadow:none!important}
+.check-button:hover,.primary-button:hover,.public-primary:hover{background:var(--ni)!important;border-color:var(--ni)!important}
+.feedback-box,.feedback-box.correct,.feedback-box.incorrect{background:var(--nc)!important;border-color:var(--nl)!important;color:var(--ni)!important}
+.reflection-card{background:var(--ny)!important;color:var(--ni)!important}
+.studio-save,.studio-save.is-saved{background:var(--nc)!important;border-color:var(--nl)!important;color:var(--ni)!important}
+.rail-progress{background:var(--nc)!important}.rail-progress i{background:var(--nb)!important}
+.recent-practice-result.is-correct{background:var(--nc)!important;color:var(--ni)!important}.toggle.on{background:var(--nb)!important}
+.noggin-stat,.noggin-stat.lessons,.noggin-stat.streak,.streak-banner{background:var(--nc)!important;border-color:var(--nl)!important;color:var(--ni)!important}
+.noggin-stat .stat-icon,.noggin-stat.lessons .stat-icon,.noggin-stat.streak .stat-icon{background:var(--nb)!important;color:var(--np)!important}
+.noggin-bubble p b{color:var(--nb)!important}.focus-action{background:var(--nb)!important;color:var(--np)!important}
+
+/* Final sweep: legacy text links and secondary action buttons inherit brand blue. */
+.text-button,.noggin-text-link,.course-lesson-row .text-button,.saved-row .text-button{color:var(--nb)!important}
+.text-button:hover,.noggin-text-link:hover,.course-lesson-row .text-button:hover{color:var(--ni)!important}
+.lesson-rail-note>span,.lesson-studio-subject i{color:var(--nb)!important}
+.public-secondary span,.proof-mark{color:var(--nb)!important}
+.public-secondary,.noggin-hero-actions>a{color:var(--ni)!important}

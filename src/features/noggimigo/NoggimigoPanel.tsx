@@ -117,11 +117,11 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
   return (
     <section className="noggimigo-panel" aria-label="Noggimigo learning companion">
       <div className="noggimigo-panel-heading">
-        <svg className="noggimigo-panel-mascot" viewBox="0 0 84 84" aria-hidden="true"><path className="noggimigo-ink" d="M15 57 C10 48 13 31 23 23 C30 17 37 16 43 18 C46 9 54 5 61 9 C65 12 63 19 60 23 C71 29 75 41 72 54 C70 68 59 76 43 76 C28 76 19 69 15 57Z"/><path className="noggimigo-crest" d="M43 19 C45 10 53 5 60 9 C65 13 61 20 57 25 C52 22 47 21 43 19Z"/><path className="noggimigo-eye" d="M29 43 C30 39 34 38 36 42 C37 46 35 50 32 50 C29 49 28 46 29 43Z"/><path className="noggimigo-eye" d="M49 42 C50 38 54 38 56 41 C58 45 56 49 53 49 C50 49 48 46 49 42Z"/></svg>
+        <svg className="noggimigo-panel-mascot" viewBox="0 0 84 84" aria-hidden="true"><path className="mascot-body" d="M12 51 C9 39 14 24 26 17 C35 12 44 14 49 18 C55 8 66 7 72 14 C77 20 70 29 66 32 C75 43 73 59 64 68 C54 79 31 78 19 68 C15 64 13 58 12 51Z"/><path className="mascot-crest" d="M48 19 C53 9 64 7 71 14 C76 20 68 28 63 32 C58 26 53 22 48 19Z"/><circle className="mascot-eye" cx="31" cy="44" r="2.7"/><circle className="mascot-eye" cx="51" cy="44" r="2.7"/></svg>
         <div><strong>Noggimigo</strong><small>Your learning companion</small></div>
         <span className={error ? "noggimigo-status offline" : "noggimigo-status"} title={error ? "Connection unavailable" : "Connected to the tutoring runtime"}>
           {error ? <WifiOff size={13}/> : <Wifi size={13}/>}
-          {error ? "Offline" : "Connected"}
+          {error ? "Offline" : session ? "Ready" : busy ? "Connecting" : "Standby"}
         </span>
       </div>
       {!supported ? <p className="noggimigo-unavailable" role="status">Guided practice for this subject is not in Noggimigo’s supported curriculum yet. Current engine lessons: fractions, algebra and patterns.</p> : null}
