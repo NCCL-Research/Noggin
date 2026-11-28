@@ -155,24 +155,24 @@ function PublicLanding({ onEnter, onExplore }: { onEnter: () => void; onExplore:
 
     <section className="noggin-hero">
       <div className="noggin-hero-copy">
-        <span className="noggin-kicker"><span/> LEARNING, WITH ROOM TO THINK</span>
-        <h1>Different minds.<br/><em>More ways forward.</em></h1>
-        <p>Noggin is a learning space built around clear explanations, thoughtful practice and choices that let learners shape how they engage.</p>
-        <div className="noggin-hero-actions"><button className="get-started" onClick={onExplore}>Explore the learning space <ArrowRight size={16}/></button><a href="#approach">See how it works <span>↓</span></a></div>
-        <div className="noggin-hero-note"><ShieldCheck size={15}/> No streak pressure. No fixed learner labels. Your pace, your progress.</div>
+        <span className="noggin-kicker"><span/> A LEARNING SPACE FOR CURIOUS MINDS</span>
+        <h1>Curiosity<br/><em>looks good</em><br/>on you.</h1>
+        <p>Follow the questions that catch your attention. Build understanding, try ideas out, and learn in a way that leaves room to think.</p>
+        <div className="noggin-hero-actions"><button className="get-started" onClick={onExplore}>Find something to explore <ArrowRight size={16}/></button><a href="#approach">Get to know Noggin <span>↓</span></a></div>
+        <div className="noggin-hero-note"><ShieldCheck size={15}/> No streak pressure. No fixed learner labels. Just room to learn.</div>
       </div>
-      <div className="noggin-hero-art" aria-label="Illustration of a Noggin lesson preview">
+      <div className="noggin-hero-art" aria-label="A visual preview of learning with Noggin">
+        <div className="hero-scene-grid" aria-hidden="true"/>
+        <div className="hero-sun-disc" aria-hidden="true"/>
         <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
-        <div className="hero-note-card"><span className="hero-note-label">A LITTLE PROGRESS</span><strong>One idea<br/>at a time.</strong><div className="hero-note-dots"><i/><i/><i/><i/></div></div>
-        <div className="hero-preview-card">
-          <div className="hero-preview-top"><span className="hero-mini-mark"><Brain size={15}/></span><b>Learning space</b><span className="hero-preview-tag">LESSON 01</span></div>
-          <div className="hero-preview-subject">MATHEMATICS <i/> BEGINNER</div>
-          <h2>Fractions are numbers, not just slices</h2>
-          <p>A fraction describes a quantity made from equal parts of a whole.</p>
-          <div className="hero-fraction-row"><div className="hero-fraction-circle"><i/><i/><i/><i/></div><div><strong>3/4</strong><small>three equal parts out of four</small></div></div>
-          <div className="hero-preview-footer"><span><CheckCircle2 size={14}/> Worked example</span><span>Practice follows <ArrowRight size={13}/></span></div>
+        <div className="hero-idea-tag"><span>✳</span><div><b>Stay curious</b><small>One question can lead anywhere.</small></div></div>
+        <div className="hero-learning-card">
+          <div className="hero-learning-top"><span className="hero-learning-mark"><Brain size={17}/></span><span>THE LEARNING SPACE</span><i>01 / EXPLORE</i></div>
+          <div className="hero-learning-visual"><div className="hero-fraction-orb"><span>3</span><i/><span>4</span></div><div className="hero-learning-label"><small>MATHEMATICS</small><b>What makes a fraction?</b><p>Start with the idea. Then see it in action.</p></div></div>
+          <div className="hero-learning-bottom"><span><CheckCircle2 size={14}/> Understand</span><span>Try a question <ArrowRight size={14}/></span></div>
         </div>
-        <div className="hero-floating-note"><span><Lightbulb size={16}/></span><div><b>Take your time</b><small>Learning has no timer here.</small></div></div>
+        <div className="hero-side-note"><span>?</span><b>What if<br/>you tried…</b></div>
+        <div className="hero-spark hero-spark-one">✳</div><div className="hero-spark hero-spark-two">✦</div>
       </div>
     </section>
 
@@ -206,8 +206,8 @@ function PublicLanding({ onEnter, onExplore }: { onEnter: () => void; onExplore:
     </section>
 
     <section className="noggin-companion" id="noggimigo">
-      <div className="companion-mark"><div className="companion-orbit"/><div className="companion-face"><span>•</span><span>•</span><i/></div><div className="companion-star">✦</div></div>
-      <div className="companion-copy"><span className="noggin-kicker">MEET YOUR OPTIONAL STUDY COMPANION</span><h2>A little help, when you want it.</h2><p>Noggimigo is Noggin's AI tutoring companion, available from supported lessons. Ask a question or request another explanation while you work through an idea.</p><small>Noggimigo is an optional support tool. It can make mistakes, so lesson content and worked explanations remain available to check.</small></div>
+      <div className="companion-mark" aria-hidden="true"><div className="companion-orbit"/><svg className="noggimigo-character" viewBox="0 0 160 170"><path className="character-shadow" d="M30 143 Q80 158 130 143"/><path className="character-body" d="M34 117 C22 99 24 66 42 45 C53 32 68 27 82 31 C91 10 115 8 128 23 C139 36 130 51 122 59 C140 77 140 111 122 131 C104 151 57 151 34 117Z"/><path className="character-crest" d="M82 32 C89 12 112 8 126 23 C137 35 128 49 119 58 C108 45 96 37 82 32Z"/><ellipse className="character-eye" cx="62" cy="84" rx="5" ry="7"/><ellipse className="character-eye" cx="101" cy="84" rx="5" ry="7"/><path className="character-cheek" d="M43 101 Q51 106 58 101 M107 101 Q115 106 123 101"/></svg><span className="companion-star">✦</span></div>
+      <div className="companion-copy"><span className="noggin-kicker">MEET NOGGIMIGO</span><h2>A curious companion for the tricky bits.</h2><p>Stuck on a step? Want a hint instead of the answer? Noggimigo can guide practice, offer another explanation, and help you think through a question in supported lessons.</p><small>Always optional. Generated explanations can make mistakes, so Noggin keeps lesson content and verified checks available alongside the tutor.</small></div>
     </section>
 
     <section className="noggin-principles" id="principles">
