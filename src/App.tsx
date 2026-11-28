@@ -149,17 +149,17 @@ function PublicLanding({ onEnter, onExplore }: { onEnter: () => void; onExplore:
   return <main className="public-site figma-public noggin-home" id="top">
     <header className="figma-public-nav">
       <a className="figma-brand" href="#top" aria-label="Noggin home"><span><Brain size={21}/></span><strong>Noggin</strong></a>
-      <nav aria-label="Public navigation"><a href="#approach">Our approach</a><a href="#learning-paths">Learning paths</a><a href="#noggimigo">Noggimigo</a><a href="#faq">Questions</a></nav>
+      <nav aria-label="Public navigation"><a href="#approach">Approach</a><a href="#learning-paths">Explore</a><a href="#noggimigo">Noggimigo</a><a href="#principles">Our principles</a></nav>
       <div className="figma-nav-actions"><button className="login-link" onClick={onEnter}>Open demo</button><button className="get-started" onClick={onExplore}>Explore lessons <ArrowRight size={16}/></button></div>
     </header>
 
     <section className="noggin-hero">
       <div className="noggin-hero-copy">
-        <span className="noggin-kicker"><span/> A more considered way to learn</span>
-        <h1>Learning that <em>Adapts to You.</em></h1>
-        <p>Noggin brings clear explanations, guided practice and flexible learning preferences together in one calm, encouraging space.</p>
+        <span className="noggin-kicker"><span/> LEARNING, WITH ROOM TO THINK</span>
+        <h1>Different minds.<br/><em>More ways forward.</em></h1>
+        <p>Noggin is a learning space built around clear explanations, thoughtful practice and choices that let learners shape how they engage.</p>
         <div className="noggin-hero-actions"><button className="get-started" onClick={onExplore}>Explore the learning space <ArrowRight size={16}/></button><a href="#approach">See how it works <span>↓</span></a></div>
-        <div className="noggin-hero-note"><ShieldCheck size={15}/> No streak pressure. Take lessons at your own pace.</div>
+        <div className="noggin-hero-note"><ShieldCheck size={15}/> No streak pressure. No fixed learner labels. Your pace, your progress.</div>
       </div>
       <div className="noggin-hero-art" aria-label="Illustration of a Noggin lesson preview">
         <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
@@ -210,6 +210,19 @@ function PublicLanding({ onEnter, onExplore }: { onEnter: () => void; onExplore:
       <div className="companion-copy"><span className="noggin-kicker">MEET YOUR OPTIONAL STUDY COMPANION</span><h2>A little help, when you want it.</h2><p>Noggimigo is Noggin's AI tutoring companion, available from supported lessons. Ask a question or request another explanation while you work through an idea.</p><small>Noggimigo is an optional support tool. It can make mistakes, so lesson content and worked explanations remain available to check.</small></div>
     </section>
 
+    <section className="noggin-principles" id="principles">
+      <div className="principles-heading">
+        <span className="noggin-kicker">BUILT AROUND PEOPLE, NOT PROFILES</span>
+        <h2>Support should be useful.<br/><em>And honest about its limits.</em></h2>
+        <p>Noggin is being developed with learner agency, accessibility and responsible technology at its centre.</p>
+      </div>
+      <div className="principles-grid">
+        <article><span className="principle-icon"><ShieldCheck size={20}/></span><h3>Choice stays with the learner</h3><p>Support prompts and presentation preferences are optional. Learners can change their settings and continue without them.</p></article>
+        <article><span className="principle-icon"><BookOpen size={20}/></span><h3>Evidence before assumptions</h3><p>We work from observable learning interactions—not diagnoses, fixed learning-style labels or guesses about ability.</p></article>
+        <article><span className="principle-icon"><Lightbulb size={20}/></span><h3>Technology with boundaries</h3><p>Noggimigo can help explain and guide, but generated wording can be wrong. Lesson content and deterministic checks remain important.</p></article>
+      </div>
+    </section>
+
     <section className="noggin-faq" id="faq">
       <div><span className="noggin-kicker">A FEW THINGS YOU MAY BE WONDERING</span><h2>Good questions<br/><em>belong here.</em></h2></div>
       <div className="noggin-faq-list">
@@ -221,7 +234,7 @@ function PublicLanding({ onEnter, onExplore }: { onEnter: () => void; onExplore:
     </section>
 
     <section className="noggin-final-cta"><div><span className="noggin-kicker">YOUR NEXT STEP CAN BE A SMALL ONE</span><h2>Curiosity is a good place to begin.</h2><p>Open the learning space and explore the lessons currently available.</p></div><button className="get-started" onClick={onExplore}>Explore Noggin <ArrowRight size={16}/></button></section>
-    <footer className="noggin-footer"><div className="noggin-footer-brand"><a className="figma-brand" href="#top"><span><Brain size={21}/></span><strong>Noggin</strong></a><p>Learning that makes room for different minds.</p></div><div className="noggin-footer-links"><a href="#approach">Our approach</a><a href="#learning-paths">Learning paths</a><a href="#noggimigo">Noggimigo</a><a href="#faq">Questions</a></div><small>Early learning demo · Progress is stored in this browser</small></footer>
+    <footer className="noggin-footer"><div className="noggin-footer-brand"><a className="figma-brand" href="#top"><span><Brain size={21}/></span><strong>Noggin</strong></a><p>Learning that makes room for different minds.</p></div><div className="noggin-footer-links"><a href="#approach">Our approach</a><a href="#learning-paths">Learning paths</a><a href="#noggimigo">Noggimigo</a><a href="#principles">Our principles</a><a href="#faq">Questions</a></div><small>Early learning demo · Progress and preferences are stored in this browser</small></footer>
   </main>;
 }
 function Dashboard({ completed, accuracy, attemptCount, attempts, hasStarted, resumeLesson, onResume, onOpenLesson, onCourse, onExplore }: {
