@@ -13,10 +13,14 @@ type SessionPayload = {
   result?: { status: string; feedback: string; advanced?: boolean; completed?: boolean; model_message?: string; model_fallback?: boolean };
 };
 
-const lessonMap: Partial<Record<LessonId, string>> = {
+const lessonMap: Record<LessonId, string> = {
   fractions: "fractions_intro",
-  "equivalent-fractions": "fractions_intro",
+  "equivalent-fractions": "equivalent_fractions",
   "algebra-balance": "algebra_intro",
+  photosynthesis: "photosynthesis_intro",
+  circuits: "circuits_intro",
+  phonics: "phonics_intro",
+  "emotion-compass": "emotion_compass_intro",
 };
 
 const apiBase = (import.meta.env.VITE_NOGGIMIGO_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -122,7 +126,7 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
       </div>
       {!supported ? <p className="noggimigo-unavailable" role="status">Guided practice for this subject is not in Noggimigo’s supported curriculum yet. Current engine lessons: fractions, algebra and patterns.</p> : null}
       {busy && !session && supported ? <div className="noggimigo-loading"><LoaderCircle size={16}/> Starting your lesson…</div> : null}
-      {error ? <p className="noggimigo-error" role="status">{error} Check that the Noggimigo service is running and the site origin is allowed.</p> : null}
+      {error ? <p className="noggimigo-error" role="status">{error} Check that the Noggin API is running and the site origin is allowed.</p> : null}
       {session ? <>
         <div className="noggimigo-progress"><span>{session.lesson.topic}</span><span>{session.prompt.progress || (session.prompt.completed ? "Complete" : "")}</span></div>
         <p className="noggimigo-question">{session.prompt.completed ? "You have reached the end of this guided practice." : session.prompt.question}</p>
