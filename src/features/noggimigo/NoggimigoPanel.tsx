@@ -117,8 +117,8 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
   return (
     <section className="noggimigo-panel" aria-label="Noggimigo learning companion">
       <div className="noggimigo-panel-heading">
-        <svg className="noggimigo-panel-mascot" viewBox="0 0 84 84" aria-hidden="true"><path className="mascot-body" d="M12 51 C9 39 14 24 26 17 C35 12 44 14 49 18 C55 8 66 7 72 14 C77 20 70 29 66 32 C75 43 73 59 64 68 C54 79 31 78 19 68 C15 64 13 58 12 51Z"/><path className="mascot-crest" d="M48 19 C53 9 64 7 71 14 C76 20 68 28 63 32 C58 26 53 22 48 19Z"/><circle className="mascot-eye" cx="31" cy="44" r="2.7"/><circle className="mascot-eye" cx="51" cy="44" r="2.7"/></svg>
-        <div><strong>Noggimigo</strong><small>Your learning companion</small></div>
+        <svg className="noggimigo-panel-mascot" viewBox="0 0 160 170" aria-hidden="true"><path className="mascot-shadow" d="M37 146 Q80 157 123 146"/><path className="mascot-body" d="M34 117 C22 99 24 66 42 45 C53 32 68 27 82 31 C91 10 115 8 128 23 C139 36 130 51 122 59 C140 77 140 111 122 131 C104 151 57 151 34 117Z"/><path className="mascot-crest" d="M82 32 C89 12 112 8 126 23 C137 35 128 49 119 58 C108 45 96 37 82 32Z"/><ellipse className="mascot-eye" cx="62" cy="84" rx="5" ry="7"/><ellipse className="mascot-eye" cx="101" cy="84" rx="5" ry="7"/><path className="mascot-cheek" d="M43 101 Q51 106 58 101 M107 101 Q115 106 123 101"/></svg>
+        <div className="noggimigo-heading-copy"><strong>Noggimigo</strong><small>Your curious practice companion</small></div>
         <span className={error ? "noggimigo-status offline" : "noggimigo-status"} title={error ? "Connection unavailable" : "Connected to the tutoring runtime"}>
           {error ? <WifiOff size={13}/> : <Wifi size={13}/>}
           {error ? "Offline" : session ? "Ready" : busy ? "Connecting" : "Standby"}
@@ -128,8 +128,8 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
       {busy && !session && supported ? <div className="noggimigo-loading"><LoaderCircle size={16}/> Starting your lesson…</div> : null}
       {error ? <p className="noggimigo-error" role="status">{error} Check that the Noggin API is running and the site origin is allowed.</p> : null}
       {session ? <>
-        <div className="noggimigo-progress"><span>{session.lesson.topic}</span><span>{session.prompt.progress || (session.prompt.completed ? "Complete" : "")}</span></div>
-        <p className="noggimigo-question">{session.prompt.completed ? "You have reached the end of this guided practice." : session.prompt.question}</p>
+        <div className="noggimigo-progress"><span><i/> {session.lesson.topic}</span><span>{session.prompt.progress || (session.prompt.completed ? "Complete" : "YOUR TURN")}</span></div>
+        <div className="noggimigo-prompt"><span className="noggimigo-prompt-label">A QUESTION TO EXPLORE</span><p className="noggimigo-question">{session.prompt.completed ? "You have reached the end of this guided practice." : session.prompt.question}</p></div>
         {hint ? <div className="noggimigo-hint"><Lightbulb size={15}/><span>{hint}</span></div> : null}
         {feedback ? <div className={feedback.advanced ? "noggimigo-feedback success" : "noggimigo-feedback"}>
           <strong>{feedback.status === "CORRECT" ? "That's correct." : feedback.status === "COMPLETE" ? "Practice complete." : "Let's try another way."}</strong>
@@ -143,7 +143,7 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
         <button className="noggimigo-hint-button" onClick={() => void askForHint()} disabled={busy || !!session.prompt.completed}>
           {busy ? <LoaderCircle size={14} className="spin"/> : <Lightbulb size={14}/>} Ask for a hint
         </button>
-        <small className="noggimigo-footnote">{session.model_enabled ? "Local language model enabled · answers remain deterministically verified." : "Deterministic tutoring active · optional local model is off."}</small>
+        <div className="noggimigo-footnote"><span className="noggimigo-footnote-mark">✳</span><small>{session.model_enabled ? "Local language model enabled · answers remain deterministically verified." : "Guided practice active · optional local model is off."}</small></div>
       </> : null}
     </section>
   );
