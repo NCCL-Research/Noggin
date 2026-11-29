@@ -387,7 +387,7 @@ function LessonRoom({ lesson, course, attempts, selected, setSelected, feedback,
           <div className="worked-example"><div className="worked-example-label"><span>WORKED EXAMPLE</span><h2>{lesson.workedExample.label}</h2></div><ol>{lesson.workedExample.steps.map((step,index)=><li key={index}><span>{String(index+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol><div className="worked-takeaway"><b>KEEP IN MIND</b><p>{lesson.workedExample.takeaway}</p></div></div>
           <div className="common-mistake"><span>WATCH FOR THIS</span><p>{lesson.commonMistake}</p></div>
         </section>
-        {supportSuggestion && <aside className="feedback-box support-suggestion" role="status" aria-live="polite"><div className="feedback-title"><Lightbulb size={19}/>{supportSuggestion.title}</div><p>{supportSuggestion.message}</p>{supportSuggestion.kind === "step-by-step" && <ol className="support-steps">{lesson.workedExample.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>}</aside>}
+        {supportSuggestion && <aside className="feedback-box support-suggestion" role="status" aria-live="polite"><div className="feedback-title"><Lightbulb size={19}/>{supportSuggestion.title}</div><p>{supportSuggestion.message}</p><p className="support-rationale">{supportSuggestion.rationale}</p>{supportSuggestion.kind === "step-by-step" && <ol className="support-steps">{lesson.workedExample.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>}</aside>}
         <section className="question-block studio-question">
           <div className="question-label"><span>02 / CHECK YOUR THINKING</span><span>ONE QUESTION</span></div>
           <h2>{lesson.question}</h2>
