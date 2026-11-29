@@ -51,3 +51,78 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .lesson-rail-note>span,.lesson-studio-subject i{color:var(--nb)!important}
 .public-secondary span,.proof-mark{color:var(--nb)!important}
 .public-secondary,.noggin-hero-actions>a{color:var(--ni)!important}
+
+
+/* Palette enforcement — keep every learner-facing surface inside the six approved colours. */
+:root{
+  --blue:var(--nb);--ink:var(--ni);--muted:var(--nm);--line:var(--nl);
+  --paper:var(--np);--canvas:var(--np);
+}
+body,.app-shell,.main-area,.page-wrap{background:var(--np)!important;color:var(--ni)!important}
+.sidebar,.topbar,.metric,.course-card,.question-block,.saved-list,.settings-panel,
+.empty-state,.aside-note,.lesson-checkpoint,.profile-chip,.saved-row,
+.setting-row,.lesson-workbench,.studio-question,.reflection-card,.lesson-rail-card,
+.lesson-rail-note,.dashboard-v2-companion,.dashboard-v2-progress-card,
+.dashboard-v2-stat,.dashboard-v2-resume{background:var(--np)!important;color:var(--ni)!important}
+.sidebar,.topbar,.metric,.course-card,.question-block,.saved-list,.settings-panel,
+.empty-state,.aside-note,.lesson-checkpoint,.profile-chip,.saved-row,
+.setting-row,.lesson-workbench,.studio-question,.reflection-card,.lesson-rail-card,
+.lesson-rail-note{border-color:var(--nl)!important;box-shadow:none!important}
+.brand-word,.welcome-copy h1,.subpage-heading h1,.section-heading h2,
+.course-content h3,.question-block h2,.lesson-main h1,.lesson-studio-heading h1,
+.setting-row strong,.saved-row strong,.qa-card strong{color:var(--ni)!important}
+.sidebar-label,.org-note,.breadcrumb,.welcome-text,.subpage-heading>p:last-child,
+.course-content p,.course-meta,.metric-note,.setting-row p,.saved-row small,
+.lesson-intro,.lesson-rail-note p,.dashboard-v2-copy>p{color:var(--nm)!important}
+.nav-item{color:var(--nm)!important}
+.nav-item:hover,.nav-item.active,.role-pill,.profile-spark,.nudge-card,
+.qa-note,.hint-text,.visual-disabled-note{background:var(--nc)!important;color:var(--ni)!important}
+.nav-item.active{box-shadow:inset 3px 0 0 var(--nb)!important}
+.status-chip,.gem-chip{background:var(--nc)!important;border-color:var(--nl)!important;color:var(--ni)!important}
+.avatar,.brand-mark,.learner-brand-mark{background:var(--nb)!important;color:var(--np)!important}
+.welcome-art,.course-blue .course-art,.course-violet .course-art,
+.course-green .course-art,.course-amber .course-art,.course-coral .course-art,
+.course-pink .course-art,.visual-blue,.visual-violet,.visual-green,
+.visual-amber,.visual-coral,.visual-pink{background:var(--nc)!important}
+.art-sun{background:var(--ny)!important}
+.art-ring{border-color:var(--nd)!important}
+.mascot,.noggimigo-welcome .noggimigo-avatar{background:var(--nb)!important;box-shadow:0 7px 0 var(--ni),0 12px 22px rgba(24,41,67,.12)!important}
+.mascot-antenna,.noggimigo-welcome .noggimigo-avatar:before{background:var(--ny)!important}
+.mascot-mouth,.noggimigo-welcome .mascot-smile{display:none!important}
+.mascot-eyes i,.mascot:before,.mascot-antenna:after{background:var(--ny)!important;border-color:var(--ny)!important}
+.art-note,.note-two,.note-three,.course-art-icon,.course-blue .course-art-icon,
+.course-violet .course-art-icon,.course-green .course-art-icon,
+.course-amber .course-art-icon,.course-coral .course-art-icon,
+.course-pink .course-art-icon{color:var(--nb)!important}
+.course-art-icon{background:var(--np)!important;box-shadow:none!important}
+.course-violet .course-art,.course-green .course-art,.course-amber .course-art,
+.course-coral .course-art,.course-pink .course-art{background:var(--nd)!important}
+.course-number,.course-meta,.course-content p,.page-footer,.page-footer i{color:var(--nm)!important}
+.course-progress .progress-track,.progress-track,.checkpoint-line{background:var(--nc)!important}
+.progress-track span,.checkpoint-line i,.checkpoint-line i.done{background:var(--nb)!important}
+.metric-blue .metric-icon,.metric-coral .metric-icon,.metric-violet .metric-icon,
+.empty-icon,.aside-mascot,.nudge-orbit,.course-art-icon{background:var(--nc)!important;color:var(--nb)!important}
+.metric-coral .metric-icon,.metric-violet .metric-icon{color:var(--nb)!important}
+.primary-button,.check-button,.public-primary,.text-button,.noggin-text-link{color:var(--np)!important}
+.primary-button,.check-button,.public-primary{background:var(--nb)!important;border-color:var(--nb)!important}
+.text-button,.noggin-text-link{background:transparent!important;color:var(--nb)!important}
+.primary-button:hover,.check-button:hover,.public-primary:hover{background:var(--ni)!important;border-color:var(--ni)!important}
+.answer-option,.answer-option.selected,.answer-option.answer-correct{background:var(--np)!important;border-color:var(--nl)!important;color:var(--ni)!important}
+.answer-option:hover:not(:disabled),.answer-option.selected,.answer-option.answer-correct{background:var(--nc)!important;border-color:var(--nb)!important}
+.option-letter{background:var(--nc)!important;color:var(--ni)!important}
+.feedback-box,.feedback-box.correct,.feedback-box.incorrect,
+.feedback-box.incorrect .feedback-title{background:var(--nc)!important;border-color:var(--nl)!important;color:var(--ni)!important}
+.feedback-title,.feedback-box .feedback-title{color:var(--nb)!important}
+.qa-note{border:1px solid var(--nl)!important}
+.qa-note strong,.qa-note p,.qa-note code{color:var(--ni)!important}
+.pizza{background:conic-gradient(var(--nb) 0 75%,var(--nd) 75% 100%)!important;border-color:var(--ni)!important;box-shadow:none!important}
+.pizza:before,.pizza:after{background:var(--np)!important}
+.pizza i{background:var(--ny)!important}
+.balance-beam,.balance-pan{border-color:var(--nb)!important;background-color:var(--nb)!important;color:var(--ni)!important}
+.balance-base{background:var(--nd)!important}
+.visual-concept,.visual-concept strong{color:var(--ni)!important}
+.visual-concept span{color:var(--nb)!important}
+.toggle,.toggle.on{background:var(--nb)!important}
+.toggle i{background:var(--np)!important}
+.noggimigo-welcome .noggimigo-bubble>div .companion-label{background:var(--nc)!important;color:var(--ni)!important}
+.noggimigo-welcome .streak-orbit{border-color:var(--nl)!important;color:var(--nb)!important;background:var(--np)!important}
