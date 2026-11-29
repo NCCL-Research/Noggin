@@ -1034,7 +1034,7 @@ button{font-family:inherit}
 }
 
 /* ALE-002 learner-controlled support preferences */
-.support-suggestion{margin:0 0 18px}.support-steps{margin:12px 0 0;padding-left:24px;color:#65748a;font-size:12px;line-height:1.7}.support-steps li{padding:4px 0}.setting-row select{max-width:260px}
+.support-suggestion{margin:0 0 18px}.support-rationale{margin-top:8px!important;padding-top:8px;border-top:1px solid rgba(24,41,67,.12);color:#65748a;font-size:11px;line-height:1.6}.support-steps{margin:12px 0 0;padding-left:24px;color:#65748a;font-size:12px;line-height:1.7}.support-steps li{padding:4px 0}.setting-row select{max-width:260px}
 
 
 /* Student dashboard refresh — Curious Blue, Buttercream, and quiet paper tones. */
