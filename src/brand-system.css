@@ -89,7 +89,7 @@ body,.app-shell,.main-area,.page-wrap{background:var(--np)!important;color:var(-
 .mascot,.noggimigo-welcome .noggimigo-avatar{background:var(--nb)!important;box-shadow:0 7px 0 var(--ni),0 12px 22px rgba(24,41,67,.12)!important}
 .mascot-antenna,.noggimigo-welcome .noggimigo-avatar:before{background:var(--ny)!important}
 .mascot-mouth,.noggimigo-welcome .mascot-smile{display:none!important}
-.mascot-eyes i,.mascot:before,.mascot-antenna:after{background:var(--ny)!important;border-color:var(--ny)!important}
+.mascot-eyes i,.mascot-antenna:after{background:var(--ny)!important}.mascot:before{background:transparent!important;border-color:var(--np)!important}
 .art-note,.note-two,.note-three,.course-art-icon,.course-blue .course-art-icon,
 .course-violet .course-art-icon,.course-green .course-art-icon,
 .course-amber .course-art-icon,.course-coral .course-art-icon,
@@ -118,7 +118,7 @@ body,.app-shell,.main-area,.page-wrap{background:var(--np)!important;color:var(-
 .pizza{background:conic-gradient(var(--nb) 0 75%,var(--nd) 75% 100%)!important;border-color:var(--ni)!important;box-shadow:none!important}
 .pizza:before,.pizza:after{background:var(--np)!important}
 .pizza i{background:var(--ny)!important}
-.balance-beam,.balance-pan{border-color:var(--nb)!important;background-color:var(--nb)!important;color:var(--ni)!important}
+.balance-beam{background:var(--nb)!important}.balance-pan{border-color:var(--nb)!important;background:transparent!important;color:var(--ni)!important}
 .balance-base{background:var(--nd)!important}
 .visual-concept,.visual-concept strong{color:var(--ni)!important}
 .visual-concept span{color:var(--nb)!important}
