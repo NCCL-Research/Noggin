@@ -375,6 +375,13 @@ function LessonRoom({ lesson, course, attempts, selected, setSelected, feedback,
   lesson: Lesson; course?: Course; attempts: Attempt[]; selected: string; setSelected: (value: string) => void; feedback: "correct" | "incorrect" | null; submitAnswer: () => void; retryAnswer: () => void; supportEnabled: boolean; supportFormat: LearningSupportFormat; visuals: boolean; pacing: string; saved: boolean; toggleSaved: () => void; completed: boolean; hasNext: boolean; onBack: () => void; onNext: () => void;
 }) {
   const supportSuggestion = supportEnabled ? getLearningSupportSuggestion(attempts, lesson.id, supportFormat) : null;
+  const [supportOpen, setSupportOpen] = useState(false);
+  const [supportDismissed, setSupportDismissed] = useState(false);
+
+  useEffect(() => {
+    setSupportOpen(false);
+    setSupportDismissed(false);
+  }, [lesson.id, attempts.length, supportSuggestion?.kind]);
 
   return <div className="lesson-room lesson-studio">
     <div className="lesson-studio-top"><button className="back-link" onClick={onBack}><ArrowLeft size={16}/> Course map</button><div className="lesson-studio-count">FIELD NOTE <b>{String(lessons.findIndex((item) => item.id === lesson.id) + 1).padStart(2,"0")}</b><span> / {String(lessons.length).padStart(2,"0")}</span></div></div>
@@ -387,7 +394,28 @@ function LessonRoom({ lesson, course, attempts, selected, setSelected, feedback,
           <div className="worked-example"><div className="worked-example-label"><span>WORKED EXAMPLE</span><h2>{lesson.workedExample.label}</h2></div><ol>{lesson.workedExample.steps.map((step,index)=><li key={index}><span>{String(index+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol><div className="worked-takeaway"><b>KEEP IN MIND</b><p>{lesson.workedExample.takeaway}</p></div></div>
           <div className="common-mistake"><span>WATCH FOR THIS</span><p>{lesson.commonMistake}</p></div>
         </section>
-        {supportSuggestion && <aside className="feedback-box support-suggestion" role="status" aria-live="polite"><div className="feedback-title"><Lightbulb size={19}/>{supportSuggestion.title}</div><p>{supportSuggestion.message}</p><p className="support-rationale">{supportSuggestion.rationale}</p>{supportSuggestion.kind === "step-by-step" && <ol className="support-steps">{lesson.workedExample.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>}</aside>}
+        {supportSuggestion && !supportDismissed && <aside className="feedback-box support-suggestion" aria-live="polite">
+          <div className="feedback-title"><Lightbulb size={19}/>{supportSuggestion.title}</div>
+          <p>{supportSuggestion.message}</p>
+          <p className="support-rationale">Why this suggestion? {supportSuggestion.rationale}</p>
+          {!supportOpen ? <div className="support-actions">
+            <button className="primary-button support-reveal" onClick={() => setSupportOpen(true)}>Show me the support <ArrowRight size={15}/></button>
+            <button className="text-button" onClick={() => setSupportDismissed(true)}>I'll keep going</button>
+          </div> : <div className="support-content">
+            {supportSuggestion.kind === "worked-example" ? <>
+              <span className="support-content-kicker">WORKED EXAMPLE · {lesson.workedExample.label}</span>
+              <ol className="support-steps">{lesson.workedExample.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+              <p className="support-takeaway">{lesson.workedExample.takeaway}</p>
+            </> : supportSuggestion.kind === "hint" ? <>
+              <span className="support-content-kicker">A CLUE TO THINK WITH</span>
+              <p>{lesson.support.hint}</p>
+            </> : <>
+              <span className="support-content-kicker">LET'S TAKE IT ONE STEP AT A TIME</span>
+              <ol className="support-steps">{lesson.support.guidedSteps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+            </>}
+            <button className="text-button support-close" onClick={() => setSupportOpen(false)}>Hide support</button>
+          </div>}
+        </aside>}
         <section className="question-block studio-question">
           <div className="question-label"><span>02 / CHECK YOUR THINKING</span><span>ONE QUESTION</span></div>
           <h2>{lesson.question}</h2>
