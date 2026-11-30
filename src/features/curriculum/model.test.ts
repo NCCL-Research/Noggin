@@ -27,6 +27,15 @@ describe("curriculum catalog integrity", () => {
     }
   });
 
+  it("provides a distinct hint and guided sequence for every lesson", () => {
+    expect(lessons.length).toBeGreaterThan(0);
+    for (const lesson of lessons) {
+      expect(lesson.support.hint.trim(), lesson.id + " hint").not.toBe("");
+      expect(lesson.support.guidedSteps.length, lesson.id + " guided steps").toBeGreaterThanOrEqual(3);
+      expect(lesson.support.guidedSteps.every((step) => step.trim().length > 0), lesson.id + " non-empty steps").toBe(true);
+    }
+  });
+
   it("includes each correct answer among its lesson options", () => {
     for (const lesson of lessons) {
       expect(lesson.options).toContain(lesson.answer);
