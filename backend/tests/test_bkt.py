@@ -63,3 +63,37 @@ def test_invalid_state_probability_is_rejected():
 def test_non_boolean_response_is_rejected(parameters):
     with pytest.raises(TypeError):
         update_knowledge_state(initial_state(parameters), correct=1, parameters=parameters)
+
+
+def test_shared_python_julia_numerical_vectors():
+    import csv
+    from pathlib import Path
+
+    fixture_path = (
+        Path(__file__).resolve().parents[2]
+        / "research"
+        / "bkt"
+        / "shared_bkt_vectors.csv"
+    )
+    with fixture_path.open(newline="", encoding="utf-8") as fixture:
+        for vector in csv.DictReader(fixture):
+            vector_parameters = BKTParameters(
+                p_initial=float(vector["p_prior"]),
+                p_learn=float(vector["p_learn"]),
+                p_guess=float(vector["p_guess"]),
+                p_slip=float(vector["p_slip"]),
+            )
+            result = update_knowledge_state(
+                initial_state(vector_parameters),
+                correct=vector["correct"] == "true",
+                parameters=vector_parameters,
+            )
+            assert result.posterior_after_response == pytest.approx(
+                float(vector["expected_posterior"]), abs=1e-12
+            )
+            assert result.predicted_mastery_after_learning == pytest.approx(
+                float(vector["expected_predicted"]), abs=1e-12
+            )
+            assert result.response_probability == pytest.approx(
+                float(vector["expected_response_probability"]), abs=1e-12
+            )

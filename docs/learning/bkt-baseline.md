@@ -57,3 +57,16 @@ All four parameters are explicit inputs. Tests use synthetic demonstration value
 - Domain implementation: backend/learning/bkt.py
 - Unit tests: backend/tests/test_bkt.py
 - Run from the repository root: python -m pytest backend/tests/test_bkt.py
+
+
+## Independent Julia implementation
+
+A dependency-free Julia implementation is maintained alongside the Python baseline to check numerical agreement across two independent implementations. Both implementations consume the same CSV test vectors.
+
+- Julia implementation: `research/julia/bkt.jl`
+- Julia tests: `research/julia/test_bkt.jl`
+- Shared vectors: `research/bkt/shared_bkt_vectors.csv`
+- Run Python tests: `python -m pytest backend/tests/test_bkt.py`
+- Run Julia tests from the repository root: `julia research/julia/test_bkt.jl`
+
+The shared vectors check the response-conditioned posterior, the post-learning transition probability, and the response probability to an absolute tolerance of `1e-12`. This is an implementation-consistency check against fixed examples, not evidence of empirical validity, parameter calibration, or correctness of the BKT assumptions.
