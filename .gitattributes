@@ -1,0 +1,2 @@
+# Keep stylesheet files out of GitHub's detected-language breakdown.
+*.css linguist-detectable=false
