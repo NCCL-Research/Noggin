@@ -36,7 +36,7 @@ export class CatalogApiError extends Error {
   }
 }
 
-const configuredBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").trim();
+const configuredBaseUrl = (import.meta.env.VITE_NOGGIMIGO_API_URL || "http://localhost:8000").trim();
 const baseUrl = configuredBaseUrl.replace(/\/+$/, "");
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
