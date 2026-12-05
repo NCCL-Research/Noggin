@@ -8,7 +8,6 @@ include("bkt.jl")
         lines = readlines(fixture_path)
         for line in lines[2:end]
             fields = split(strip(line), ',')
-            name = fields[1]
             p_initial, p_learn, p_guess, p_slip = parse.(Float64, fields[2:5])
             correct = fields[6] == "true"
             expected_posterior, expected_predicted, expected_response =
@@ -21,9 +20,9 @@ include("bkt.jl")
                 parameters=parameters,
             )
 
-            @test result.posterior_after_response ≈ expected_posterior atol=1e-12 rtol=1e-12
-            @test result.predicted_mastery_after_learning ≈ expected_predicted atol=1e-12 rtol=1e-12
-            @test result.response_probability ≈ expected_response atol=1e-12 rtol=1e-12
+            @test isapprox(result.posterior_after_response, expected_posterior; atol=1e-12, rtol=1e-12)
+            @test isapprox(result.predicted_mastery_after_learning, expected_predicted; atol=1e-12, rtol=1e-12)
+            @test isapprox(result.response_probability, expected_response; atol=1e-12, rtol=1e-12)
             @test result.prior_mastery == p_initial
             @test result.correct == correct
             @test state(result).p_mastered == result.predicted_mastery_after_learning
