@@ -49,4 +49,6 @@ jobs:
         with:
           version: "1.10"
       - name: Run Julia BKT tests
-        run: julia research/julia/test_bkt.jl
+        run: |
+          julia research/julia/test_bkt.jl
+          julia research/julia/test_bkt_sensitivity.jl
