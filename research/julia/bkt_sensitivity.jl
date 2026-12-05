@@ -1,5 +1,6 @@
 """Julia implementation of the deterministic BKT sensitivity experiment."""
 
+using Printf
 include("bkt.jl")
 
 const BKT_SCENARIOS = [
