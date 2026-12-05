@@ -65,7 +65,7 @@ def test_non_boolean_response_is_rejected(parameters):
         update_knowledge_state(initial_state(parameters), correct=1, parameters=parameters)
 
 
-def test_shared_python_julia_numerical_vectors(parameters):
+def test_shared_python_julia_numerical_vectors():
     import csv
     from pathlib import Path
 
