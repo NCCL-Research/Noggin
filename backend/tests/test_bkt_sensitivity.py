@@ -1,3 +1,5 @@
+import pytest
+
 from research.python.bkt_sensitivity import SCENARIOS, LEARNING_RATES, final_mastery, sensitivity_rows
 
 
@@ -20,7 +22,7 @@ def test_sensitivity_matches_shared_reference_fixture():
     import csv
     from pathlib import Path
 
-    fixture = Path(__file__).resolve().parents[1] / "results" / "bkt_learning_rate_sensitivity_reference.csv"
+    fixture = Path(__file__).resolve().parents[2] / "research" / "results" / "bkt_learning_rate_sensitivity_reference.csv"
     with fixture.open(newline="", encoding="utf-8") as source:
         expected = list(csv.DictReader(source))
     observed = sensitivity_rows()
