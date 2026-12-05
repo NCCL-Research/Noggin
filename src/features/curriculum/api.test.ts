@@ -30,7 +30,7 @@ describe("curriculum API client", () => {
 
     await expect(getCatalogCourses()).resolves.toEqual([course]);
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/catalog/courses",
+      "http://localhost:8000/api/catalog/courses",
       { headers: { Accept: "application/json" } },
     );
   });
@@ -51,7 +51,7 @@ describe("curriculum API client", () => {
 
     await expect(getCatalogCourse(course.id)).resolves.toEqual(detail);
     expect(fetchMock.mock.calls[0][0]).toBe(
-      "/api/catalog/courses/mathematics-foundations",
+      "http://localhost:8000/api/catalog/courses/mathematics-foundations",
     );
   });
 
@@ -63,7 +63,7 @@ describe("curriculum API client", () => {
 
     await getCatalogCourse("course/with spaces");
     expect(fetchMock.mock.calls[0][0]).toBe(
-      "/api/catalog/courses/course%2Fwith%20spaces",
+      "http://localhost:8000/api/catalog/courses/course%2Fwith%20spaces",
     );
   });
 
