@@ -1,6 +1,6 @@
 import json
 import pytest
-from noggimigo.ollama_provider import OllamaLocalTutor
+from backend.noggimigo.ollama_provider import OllamaLocalTutor
 
 VALID = {
     "student_facing_message": "What happens if you split each half into two equal parts?",
