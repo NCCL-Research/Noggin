@@ -14,6 +14,7 @@ def test_health_reports_deterministic_runtime():
     assert response.status_code == 200
     assert response.json()["engine"] == "NoggimigoSession"
     assert response.json()["session_storage"] == "ephemeral-process-memory"
+    assert response.json()["model_provider"] is None
 
 
 def test_session_progression_is_deterministic():
