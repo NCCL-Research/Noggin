@@ -9,7 +9,8 @@ type SessionPayload = {
   lesson_id: string;
   lesson: { title: string; subject: string; topic: string; objective: string };
   prompt: Prompt;
-  model_enabled: boolean;\n  model_provider?: string | null;
+  model_enabled: boolean;
+  model_provider?: string | null;
   result?: { status: string; feedback: string; advanced?: boolean; completed?: boolean; model_message?: string; model_fallback?: boolean };
 };
 
