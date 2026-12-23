@@ -56,17 +56,33 @@ class ResetRequest(BaseModel):
     lesson_id: str | None = Field(default=None, max_length=80)
 
 
+def _local_model_enabled() -> bool:
+    return os.getenv("NOGGIMIGO_ENABLE_LOCAL_MODEL", "0").lower() in {"1", "true", "yes"}
+
+
 def _get_model():
-    """Load the optional local model only when explicitly enabled."""
+    """Load the configured local model lazily; deterministic tutoring is the default."""
     global _model
-    if os.getenv("NOGGIMIGO_ENABLE_LOCAL_MODEL", "0").lower() not in {"1", "true", "yes"}:
+    if not _local_model_enabled():
         return None
     if _model is None:
-        from backend.noggimigo.hf_provider import HuggingFaceLocalTutor
-        _model = HuggingFaceLocalTutor(
-            model_id=os.getenv("NOGGIMIGO_MODEL_ID", "Qwen/Qwen3-0.6B"),
-            max_new_tokens=180,
-        )
+        provider = os.getenv("NOGGIMIGO_PROVIDER", "ollama").strip().lower()
+        if provider == "ollama":
+            from backend.noggimigo.ollama_provider import OllamaLocalTutor
+            _model = OllamaLocalTutor(
+                model=os.getenv("NOGGIMIGO_OLLAMA_MODEL", "llama3.2:latest"),
+                base_url=os.getenv("NOGGIMIGO_OLLAMA_BASE_URL", "http://localhost:11434"),
+                timeout=float(os.getenv("NOGGIMIGO_OLLAMA_TIMEOUT", "45")),
+                max_new_tokens=int(os.getenv("NOGGIMIGO_MAX_NEW_TOKENS", "128")),
+            )
+        elif provider in {"huggingface", "hf"}:
+            from backend.noggimigo.hf_provider import HuggingFaceLocalTutor
+            _model = HuggingFaceLocalTutor(
+                model_id=os.getenv("NOGGIMIGO_MODEL_ID", "Qwen/Qwen3-0.6B"),
+                max_new_tokens=int(os.getenv("NOGGIMIGO_MAX_NEW_TOKENS", "180")),
+            )
+        else:
+            raise ValueError("NOGGIMIGO_PROVIDER must be 'ollama' or 'huggingface'.")
     return _model
 
 
@@ -90,6 +106,7 @@ def _session_payload(session_id: str, session: NoggimigoSession) -> dict:
         },
         "prompt": session.current_prompt(),
         "model_enabled": session.model is not None,
+        "model_provider": os.getenv("NOGGIMIGO_PROVIDER", "ollama") if session.model is not None else None,
     }
 
 
@@ -108,7 +125,8 @@ def health():
     return {
         "status": "ok",
         "engine": "NoggimigoSession",
-        "model_enabled": os.getenv("NOGGIMIGO_ENABLE_LOCAL_MODEL", "0").lower() in {"1", "true", "yes"},
+        "model_enabled": _local_model_enabled(),
+        "model_provider": os.getenv("NOGGIMIGO_PROVIDER", "ollama") if _local_model_enabled() else None,
         "session_storage": "ephemeral-process-memory",
     }
 

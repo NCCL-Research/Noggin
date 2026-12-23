@@ -10,6 +10,7 @@ type SessionPayload = {
   lesson: { title: string; subject: string; topic: string; objective: string };
   prompt: Prompt;
   model_enabled: boolean;
+  model_provider?: string | null;
   result?: { status: string; feedback: string; advanced?: boolean; completed?: boolean; model_message?: string; model_fallback?: boolean };
 };
 
@@ -143,7 +144,7 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
         <button className="noggimigo-hint-button" onClick={() => void askForHint()} disabled={busy || !!session.prompt.completed}>
           {busy ? <LoaderCircle size={14} className="spin"/> : <Lightbulb size={14}/>} Ask for a hint
         </button>
-        <div className="noggimigo-footnote"><span className="noggimigo-footnote-mark">✳</span><small>{session.model_enabled ? "Local language model enabled · answers remain deterministically verified." : "Guided practice active · optional local model is off."}</small></div>
+        <div className="noggimigo-footnote"><span className="noggimigo-footnote-mark">✳</span><small>{session.model_enabled ? `Local ${session.model_provider || "language"} model enabled · answers remain deterministically verified.` : "Guided practice active · optional local model is off."}</small></div>
       </> : null}
     </section>
   );

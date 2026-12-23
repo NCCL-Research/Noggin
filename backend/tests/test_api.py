@@ -14,6 +14,7 @@ def test_health_reports_deterministic_runtime():
     assert response.status_code == 200
     assert response.json()["engine"] == "NoggimigoSession"
     assert response.json()["session_storage"] == "ephemeral-process-memory"
+    assert response.json()["model_provider"] is None
 
 
 def test_session_progression_is_deterministic():
@@ -67,3 +68,34 @@ def test_session_can_be_explicitly_deleted():
 def test_deleting_unknown_session_returns_404():
     response = client.delete("/api/sessions/missing")
     assert response.status_code == 404
+
+
+
+def test_ollama_is_the_default_optional_provider(monkeypatch):
+    import backend.app as api
+
+    monkeypatch.setenv("NOGGIMIGO_ENABLE_LOCAL_MODEL", "1")
+    monkeypatch.delenv("NOGGIMIGO_PROVIDER", raising=False)
+    monkeypatch.setenv("NOGGIMIGO_OLLAMA_MODEL", "llama3.2:latest")
+    api._model = None
+    try:
+        model = api._get_model()
+        from backend.noggimigo.ollama_provider import OllamaLocalTutor
+        assert isinstance(model, OllamaLocalTutor)
+        assert model.model == "llama3.2:latest"
+    finally:
+        api._model = None
+
+
+def test_huggingface_provider_remains_selectable(monkeypatch):
+    import backend.app as api
+
+    monkeypatch.setenv("NOGGIMIGO_ENABLE_LOCAL_MODEL", "1")
+    monkeypatch.setenv("NOGGIMIGO_PROVIDER", "huggingface")
+    api._model = None
+    try:
+        model = api._get_model()
+        from backend.noggimigo.hf_provider import HuggingFaceLocalTutor
+        assert isinstance(model, HuggingFaceLocalTutor)
+    finally:
+        api._model = None
