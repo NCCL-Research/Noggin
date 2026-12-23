@@ -1,6 +1,6 @@
 # Noggimigo API
 
-The Noggin API uses the standalone [NCCL-Research/noggimigo](https://github.com/NCCL-Research/noggimigo) Python package for tutoring sessions. The dependency is pinned in `backend/requirements.txt`. The learner-facing React panel talks only to this FastAPI service.
+This FastAPI adapter connects Noggin's learner-facing Noggimigo panel to the expanded tutoring session runtime in `backend/noggimigo`. Its optional Ollama provider follows the local Ollama adapter contract in the standalone [Noggimigo project](https://github.com/NCCL-Research/noggimigo).
 
 ## Local development
 
@@ -35,4 +35,6 @@ Ollama is called only by the backend. Do not expose port 11434 publicly or call 
 
 Ollama is the default provider when local model generation is enabled. To use Hugging Face instead, set `NOGGIMIGO_PROVIDER=huggingface` and install `backend/requirements-local-model.txt`.
 
-The language model proposes wording only. The upstream Noggimigo session runtime remains authoritative for answer verification and lesson progression, and its pedagogical validator gates model-generated messages. Provider failures fall back to deterministic feedback. Sessions are process-local and ephemeral; do not send names, school identifiers, or sensitive learner information.
+The language model proposes wording only. Deterministic answer verification, lesson progression, and pedagogical validation remain authoritative. Provider failures fall back to deterministic feedback. Sessions are process-local and ephemeral; do not send names, school identifiers, or sensitive learner information.
+
+**Curriculum note:** the standalone Noggimigo repository currently has a smaller built-in curriculum than Noggin's expanded backend registry. This integration preserves Noggin's existing lesson coverage rather than silently replacing it with the upstream package's narrower lesson set. A later curriculum reconciliation should make that relationship explicit.
