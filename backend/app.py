@@ -1,4 +1,9 @@
-"""HTTP adapter for the deterministic Noggimigo tutoring runtime."""
+"""HTTP adapter for the deterministic Noggimigo tutoring runtime.
+
+Noggimigo sessions remain process-local and ephemeral. The curriculum catalog
+is served from the relational database and populated explicitly with
+`python -m backend.seed_curriculum` after migrations.
+"""
 from __future__ import annotations
 
 import os
@@ -16,15 +21,22 @@ from backend.models import Course
 from backend.noggimigo.curriculum import CURRICULUM
 from backend.noggimigo.noggimigo_session import NoggimigoSession
 
-app = FastAPI(title="Noggin · Noggimigo API", version="0.3.0")
+app = FastAPI(title="Noggin · Noggimigo API", version="0.2.0")
+
 allowed_origins = [
     origin.strip()
-    for origin in os.getenv("NOGGIN_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+    for origin in os.getenv(
+        "NOGGIN_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
     if origin.strip()
 ]
 app.add_middleware(
-    CORSMiddleware, allow_origins=allowed_origins, allow_credentials=False,
-    allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"],
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type"],
 )
 
 _sessions: dict[str, NoggimigoSession] = {}
@@ -83,19 +95,26 @@ def _session_or_404(session_id: str) -> NoggimigoSession:
 
 
 def _session_payload(session_id: str, session: NoggimigoSession) -> dict:
-    enabled = session.model is not None
     return {
-        "session_id": session_id, "lesson_id": session.lesson_id,
-        "lesson": {"title": session.lesson["title"], "subject": session.lesson["subject"],
-                   "topic": session.lesson["topic"], "objective": session.lesson["objective"]},
-        "prompt": session.current_prompt(), "model_enabled": enabled,
-        "model_provider": os.getenv("NOGGIMIGO_PROVIDER", "ollama") if enabled else None,
+        "session_id": session_id,
+        "lesson_id": session.lesson_id,
+        "lesson": {
+            "title": session.lesson["title"],
+            "subject": session.lesson["subject"],
+            "topic": session.lesson["topic"],
+            "objective": session.lesson["objective"],
+        },
+        "prompt": session.current_prompt(),
+        "model_enabled": session.model is not None,
+        "model_provider": os.getenv("NOGGIMIGO_PROVIDER", "ollama") if session.model is not None else None,
     }
 
 
 def _course_summary(course: Course) -> dict:
     return {
-        "id": course.id, "title": course.title, "description": course.description,
+        "id": course.id,
+        "title": course.title,
+        "description": course.description,
         "subject": course.subject,
         "lesson_count": sum(1 for lesson in course.lessons if lesson.is_published),
     }
@@ -103,42 +122,65 @@ def _course_summary(course: Course) -> dict:
 
 @app.get("/api/health")
 def health():
-    enabled = _local_model_enabled()
     return {
-        "status": "ok", "engine": "NoggimigoSession", "model_enabled": enabled,
-        "model_provider": os.getenv("NOGGIMIGO_PROVIDER", "ollama") if enabled else None,
+        "status": "ok",
+        "engine": "NoggimigoSession",
+        "model_enabled": _local_model_enabled(),
+        "model_provider": os.getenv("NOGGIMIGO_PROVIDER", "ollama") if _local_model_enabled() else None,
         "session_storage": "ephemeral-process-memory",
     }
 
 
 @app.get("/api/catalog/courses")
 def list_courses(db: Session = Depends(get_db)):
-    statement = (select(Course).where(Course.is_published.is_(True))
-                 .options(selectinload(Course.lessons)).order_by(Course.subject, Course.title))
-    return [_course_summary(course) for course in db.scalars(statement).all()]
+    """List published courses persisted in the database."""
+    statement = (
+        select(Course)
+        .where(Course.is_published.is_(True))
+        .options(selectinload(Course.lessons))
+        .order_by(Course.subject, Course.title)
+    )
+    courses = db.scalars(statement).all()
+    return [_course_summary(course) for course in courses]
 
 
 @app.get("/api/catalog/courses/{course_id}")
 def get_course(course_id: str, db: Session = Depends(get_db)):
-    statement = (select(Course).where(Course.id == course_id, Course.is_published.is_(True))
-                 .options(selectinload(Course.lessons)))
+    """Return one published course and its published lessons."""
+    statement = (
+        select(Course)
+        .where(Course.id == course_id, Course.is_published.is_(True))
+        .options(selectinload(Course.lessons))
+    )
     course = db.scalar(statement)
     if course is None:
         raise HTTPException(status_code=404, detail="Course not found.")
-    lessons = sorted((lesson for lesson in course.lessons if lesson.is_published),
-                     key=lambda lesson: lesson.position)
+    lessons = sorted(
+        (lesson for lesson in course.lessons if lesson.is_published),
+        key=lambda lesson: lesson.position,
+    )
     return {
         **_course_summary(course),
-        "lessons": [{"id": lesson.id, "title": lesson.title, "position": lesson.position,
-                     "objective": lesson.objective, "topic": lesson.content.get("topic", "")}
-                    for lesson in lessons],
+        "lessons": [
+            {
+                "id": lesson.id,
+                "title": lesson.title,
+                "position": lesson.position,
+                "objective": lesson.objective,
+                "topic": lesson.content.get("topic", ""),
+            }
+            for lesson in lessons
+        ],
     }
 
 
 @app.get("/api/lessons")
 def lessons():
-    return [{"id": key, "title": value["title"], "subject": value["subject"], "topic": value["topic"]}
-            for key, value in CURRICULUM.items()]
+    """Legacy Noggimigo lesson index; tutoring sessions still use this registry."""
+    return [
+        {"id": lesson_id, "title": lesson["title"], "subject": lesson["subject"], "topic": lesson["topic"]}
+        for lesson_id, lesson in CURRICULUM.items()
+    ]
 
 
 @app.post("/api/sessions")
@@ -163,13 +205,15 @@ def get_session(session_id: str):
 @app.post("/api/sessions/{session_id}/answer")
 def submit_answer(session_id: str, request: AnswerRequest):
     session = _session_or_404(session_id)
-    return {"result": session.submit(request.answer), **_session_payload(session_id, session)}
+    result = session.submit(request.answer)
+    return {"result": result, **_session_payload(session_id, session)}
 
 
 @app.post("/api/sessions/{session_id}/hint")
 def request_hint(session_id: str):
     session = _session_or_404(session_id)
-    return {"result": session.request_hint(), **_session_payload(session_id, session)}
+    result = session.request_hint()
+    return {"result": result, **_session_payload(session_id, session)}
 
 
 @app.post("/api/sessions/{session_id}/reset")
@@ -184,6 +228,7 @@ def reset_session(session_id: str, request: ResetRequest):
 
 @app.delete("/api/sessions/{session_id}", status_code=204)
 def delete_session(session_id: str):
+    """Explicitly discard an ephemeral tutoring session."""
     with _sessions_lock:
         removed = _sessions.pop(session_id, None)
     if removed is None:
