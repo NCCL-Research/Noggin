@@ -18,8 +18,8 @@ from sqlalchemy.orm import Session, selectinload
 
 from backend.database import get_db
 from backend.models import Course
-from noggimigo.curriculum import CURRICULUM
-from noggimigo.session import NoggimigoSession
+from backend.noggimigo.curriculum import CURRICULUM
+from backend.noggimigo.noggimigo_session import NoggimigoSession
 
 app = FastAPI(title="Noggin · Noggimigo API", version="0.2.0")
 
@@ -68,7 +68,7 @@ def _get_model():
     if _model is None:
         provider = os.getenv("NOGGIMIGO_PROVIDER", "ollama").strip().lower()
         if provider == "ollama":
-            from noggimigo.ollama_provider import OllamaLocalTutor
+            from backend.noggimigo.ollama_provider import OllamaLocalTutor
             _model = OllamaLocalTutor(
                 model=os.getenv("NOGGIMIGO_OLLAMA_MODEL", "llama3.2:latest"),
                 base_url=os.getenv("NOGGIMIGO_OLLAMA_BASE_URL", "http://localhost:11434"),
@@ -76,7 +76,7 @@ def _get_model():
                 max_new_tokens=int(os.getenv("NOGGIMIGO_MAX_NEW_TOKENS", "128")),
             )
         elif provider in {"huggingface", "hf"}:
-            from noggimigo.hf_provider import HuggingFaceLocalTutor
+            from backend.noggimigo.hf_provider import HuggingFaceLocalTutor
             _model = HuggingFaceLocalTutor(
                 model_id=os.getenv("NOGGIMIGO_MODEL_ID", "Qwen/Qwen3-0.6B"),
                 max_new_tokens=int(os.getenv("NOGGIMIGO_MAX_NEW_TOKENS", "180")),
