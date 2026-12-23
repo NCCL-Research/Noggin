@@ -4,34 +4,19 @@
   "title": "Noggin canonical curriculum v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "courses", "lessons", "tutoringLinks"],
+  "required": ["schemaVersion", "courses", "lessons", "privateAssessments", "tutoringLinks"],
   "properties": {
     "schemaVersion": { "const": 1 },
-    "courses": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/course" },
-      "minItems": 1
-    },
-    "lessons": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/lesson" },
-      "minItems": 1
-    },
-    "tutoringLinks": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/tutoringLink" }
-    }
+    "courses": { "type": "array", "items": { "$ref": "#/$defs/course" }, "minItems": 1 },
+    "lessons": { "type": "array", "items": { "$ref": "#/$defs/lesson" }, "minItems": 1 },
+    "privateAssessments": { "type": "array", "items": { "$ref": "#/$defs/privateAssessment" } },
+    "tutoringLinks": { "type": "array", "items": { "$ref": "#/$defs/tutoringLink" } }
   },
   "$defs": {
-    "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-      "minLength": 1
-    },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "minLength": 1 },
     "nonEmpty": { "type": "string", "minLength": 1 },
     "course": {
-      "type": "object",
-      "additionalProperties": false,
+      "type": "object", "additionalProperties": false,
       "required": ["id", "subject", "level", "title", "description", "lessonIds", "order"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
@@ -39,19 +24,13 @@
         "level": { "$ref": "#/$defs/nonEmpty" },
         "title": { "$ref": "#/$defs/nonEmpty" },
         "description": { "$ref": "#/$defs/nonEmpty" },
-        "lessonIds": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/id" },
-          "minItems": 1,
-          "uniqueItems": true
-        },
+        "lessonIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
         "order": { "type": "integer", "minimum": 0 }
       }
     },
     "lesson": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "courseId", "title", "subject", "level", "order", "learner", "assessment"],
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "courseId", "title", "subject", "level", "order", "learner"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "courseId": { "$ref": "#/$defs/id" },
@@ -60,15 +39,13 @@
         "level": { "$ref": "#/$defs/nonEmpty" },
         "order": { "type": "integer", "minimum": 0 },
         "learner": {
-          "type": "object",
-          "additionalProperties": false,
+          "type": "object", "additionalProperties": false,
           "required": ["intro", "objective", "workedExample", "support", "commonMistake", "reflection", "question", "options"],
           "properties": {
             "intro": { "$ref": "#/$defs/nonEmpty" },
             "objective": { "$ref": "#/$defs/nonEmpty" },
             "workedExample": {
-              "type": "object",
-              "additionalProperties": false,
+              "type": "object", "additionalProperties": false,
               "required": ["label", "steps", "takeaway"],
               "properties": {
                 "label": { "$ref": "#/$defs/nonEmpty" },
@@ -77,8 +54,7 @@
               }
             },
             "support": {
-              "type": "object",
-              "additionalProperties": false,
+              "type": "object", "additionalProperties": false,
               "required": ["hint", "guidedSteps"],
               "properties": {
                 "hint": { "$ref": "#/$defs/nonEmpty" },
@@ -90,28 +66,25 @@
             "question": { "$ref": "#/$defs/nonEmpty" },
             "options": { "type": "array", "items": { "$ref": "#/$defs/nonEmpty" }, "minItems": 2 }
           }
-        },
-        "assessment": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["answer", "explanation"],
-          "properties": {
-            "answer": { "$ref": "#/$defs/nonEmpty" },
-            "explanation": { "$ref": "#/$defs/nonEmpty" }
-          }
         }
       }
     },
+    "privateAssessment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["lessonId", "answer", "explanation"],
+      "properties": {
+        "lessonId": { "$ref": "#/$defs/id" },
+        "answer": { "$ref": "#/$defs/nonEmpty" },
+        "explanation": { "$ref": "#/$defs/nonEmpty" }
+      }
+    },
     "tutoringLink": {
-      "type": "object",
-      "additionalProperties": false,
+      "type": "object", "additionalProperties": false,
       "required": ["tutorLessonId", "curriculumLessonId", "relationship"],
       "properties": {
         "tutorLessonId": { "$ref": "#/$defs/nonEmpty" },
         "curriculumLessonId": { "$ref": "#/$defs/id" },
-        "relationship": {
-          "enum": ["aligned", "partial", "extension"]
-        },
+        "relationship": { "enum": ["aligned", "partial", "extension"] },
         "notes": { "type": "string" }
       }
     }
