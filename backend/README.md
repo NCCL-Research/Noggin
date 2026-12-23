@@ -1,6 +1,6 @@
 # Noggimigo API
 
-This FastAPI adapter connects Noggin's learner-facing Noggimigo panel to the deterministic tutoring runtime and an optional local Ollama model.
+The Noggin API uses the standalone [NCCL-Research/noggimigo](https://github.com/NCCL-Research/noggimigo) Python package for tutoring sessions. The dependency is pinned in `backend/requirements.txt`. The learner-facing React panel talks only to this FastAPI service.
 
 ## Local development
 
@@ -10,7 +10,7 @@ pip install -r backend/requirements.txt
 uvicorn backend.app:app --reload --port 8000
 ```
 
-## Enable local Ollama
+## Enable the local Ollama model
 
 Install Ollama and pull the model on the same machine that runs the backend:
 
@@ -35,4 +35,4 @@ Ollama is called only by the backend. Do not expose port 11434 publicly or call 
 
 Ollama is the default provider when local model generation is enabled. To use Hugging Face instead, set `NOGGIMIGO_PROVIDER=huggingface` and install `backend/requirements-local-model.txt`.
 
-The model proposes wording only. Deterministic answer verification, lesson progression, and pedagogical validation remain authoritative. Provider failures fall back to deterministic feedback. Sessions are process-local and ephemeral; do not send names, school identifiers, or sensitive learner information.
+The language model proposes wording only. The upstream Noggimigo session runtime remains authoritative for answer verification and lesson progression, and its pedagogical validator gates model-generated messages. Provider failures fall back to deterministic feedback. Sessions are process-local and ephemeral; do not send names, school identifiers, or sensitive learner information.
