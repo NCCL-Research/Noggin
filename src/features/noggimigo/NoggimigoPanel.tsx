@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Lightbulb, LoaderCircle, Sparkles, Wifi, WifiOff } from "lucide-react";
 import "./NoggimigoPanel.css";
 
@@ -53,6 +53,7 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
   const [hint, setHint] = useState("");
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<SessionPayload["result"] | null>(null);
+  const requestEpoch = useRef(0);
 
   const supported = Boolean(lessonMap[lessonId]);
 
@@ -67,6 +68,7 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
       return;
     }
     const controller = new AbortController();
+    const effectEpoch = ++requestEpoch.current;
     let createdSessionId: string | null = null;
     setSession(null);
     setFeedback(null);
@@ -92,30 +94,36 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
     });
     return () => {
       controller.abort();
+      requestEpoch.current += 1;
       if (createdSessionId) discardSession(createdSessionId);
     };
   }, [lessonId]);
 
   const askForHint = async () => {
     if (!session) return;
+    const epoch = requestEpoch.current;
     setBusy(true);
     setError("");
     try {
       const payload = await request<SessionPayload & { result: { feedback: string } }>(
         `/api/sessions/${session.session_id}/hint`, { method: "POST" },
       );
+      if (epoch !== requestEpoch.current) return;
       setSession(payload);
       setHint(payload.result.feedback);
       setFeedback(null);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "The hint could not be loaded.");
+      if (epoch === requestEpoch.current) {
+        setError(reason instanceof Error ? reason.message : "The hint could not be loaded.");
+      }
     } finally {
-      setBusy(false);
+      if (epoch === requestEpoch.current) setBusy(false);
     }
   };
 
   const submit = async () => {
     if (!session || !answer.trim()) return;
+    const epoch = requestEpoch.current;
     setBusy(true);
     setError("");
     try {
@@ -123,14 +131,17 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
         `/api/sessions/${session.session_id}/answer`,
         { method: "POST", body: JSON.stringify({ answer: answer.trim() }) },
       );
+      if (epoch !== requestEpoch.current) return;
       setSession(payload);
       setFeedback(payload.result || null);
       setHint("");
       if (payload.result?.advanced) setAnswer("");
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Your answer could not be checked.");
+      if (epoch === requestEpoch.current) {
+        setError(reason instanceof Error ? reason.message : "Your answer could not be checked.");
+      }
     } finally {
-      setBusy(false);
+      if (epoch === requestEpoch.current) setBusy(false);
     }
   };
 
