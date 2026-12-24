@@ -68,7 +68,7 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
       return;
     }
     const controller = new AbortController();
-    const effectEpoch = ++requestEpoch.current;
+    requestEpoch.current += 1;
     let createdSessionId: string | null = null;
     setSession(null);
     setFeedback(null);
