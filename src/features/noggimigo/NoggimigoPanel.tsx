@@ -38,6 +38,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+function discardSession(sessionId: string) {
+  // DELETE returns 204; do not route it through request(), which expects JSON.
+  void fetch(`${apiBase}/api/sessions/${encodeURIComponent(sessionId)}`, {
+    method: "DELETE",
+    keepalive: true,
+  }).catch(() => undefined);
+}
+
 export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
   const [session, setSession] = useState<SessionPayload | null>(null);
   const [busy, setBusy] = useState(false);
@@ -59,6 +67,7 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
       return;
     }
     const controller = new AbortController();
+    let createdSessionId: string | null = null;
     setSession(null);
     setFeedback(null);
     setHint("");
@@ -68,13 +77,23 @@ export function NoggimigoPanel({ lessonId }: { lessonId: LessonId }) {
     request<SessionPayload>("/api/sessions", {
       method: "POST",
       body: JSON.stringify({ lesson_id: lessonMap[lessonId] }),
-      signal: controller.signal,
-    }).then(setSession).catch((reason: unknown) => {
+    }).then((payload) => {
+      createdSessionId = payload.session_id;
+      if (controller.signal.aborted) {
+        // The server may finish creating a session after this effect is cleaned up.
+        discardSession(payload.session_id);
+        return;
+      }
+      setSession(payload);
+    }).catch((reason: unknown) => {
       if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : "Noggimigo is unavailable.");
     }).finally(() => {
       if (!controller.signal.aborted) setBusy(false);
     });
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      if (createdSessionId) discardSession(createdSessionId);
+    };
   }, [lessonId]);
 
   const askForHint = async () => {
